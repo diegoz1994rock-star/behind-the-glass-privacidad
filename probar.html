@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prueba Behind the Glass — Verificadores</title>
+<meta name="description" content="Prueba gratis el juego de terror Behind the Glass antes que nadie. Tres botones y listo.">
+<meta name="theme-color" content="#070405">
+<meta property="og:title" content="Behind the Glass — Pruébalo antes que nadie">
+<meta property="og:description" content="Juego de terror para Android. Gratis para verificadores. Abre el enlace y sigue los 3 botones.">
+<meta property="og:image" content="https://diegoz1994rock-star.github.io/behind-the-glass-privacidad/probar/portada.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="probar/icono192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Special+Elite&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --negro:#070405; --carbon:#110b0c; --tarjeta:#160e0f; --borde:#3a1517;
+  --sangre:#b3121b; --sangre2:#e0202b; --hueso:#e9e0d2; --gris:#a59a90; --verde:#3fbf6a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--negro);scroll-behavior:smooth}
+body{font:17px/1.55 Inter,system-ui,sans-serif;color:var(--hueso);background:var(--negro);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* grano y niebla */
+body::before{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.09;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grano 1s steps(4) infinite}
+@keyframes grano{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.niebla{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
+  background:radial-gradient(60% 40% at 20% 80%,rgba(120,120,130,.18),transparent 70%),radial-gradient(50% 35% at 85% 60%,rgba(110,100,110,.14),transparent 70%);
+  animation:niebla 18s ease-in-out infinite alternate}
+@keyframes niebla{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.vineta{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.85))}
+
+main{position:relative;z-index:3;max-width:640px;margin:0 auto;padding:0 16px 60px}
+
+/* portada */
+.portada{position:relative;margin:0 -16px;overflow:hidden}
+.portada img{width:100%;height:auto;filter:contrast(1.08) saturate(.9);animation:parpadeo 7s infinite}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,4,5,.1) 0%,transparent 40%,var(--negro) 100%)}
+@keyframes parpadeo{0%,91%,100%{filter:contrast(1.08) saturate(.9) brightness(1)}92%{filter:brightness(.35)}93%{filter:brightness(1.1)}94.5%{filter:brightness(.5)}96%{filter:contrast(1.08) brightness(1)}}
+.goteo{height:16px;margin:0 -16px;background:
+  radial-gradient(circle at 6% 0,var(--sangre) 7px,transparent 8px),radial-gradient(circle at 19% 0,var(--sangre) 4px,transparent 5px),
+  radial-gradient(circle at 37% 0,var(--sangre) 9px,transparent 10px),radial-gradient(circle at 58% 0,var(--sangre) 5px,transparent 6px),
+  radial-gradient(circle at 73% 0,var(--sangre) 8px,transparent 9px),radial-gradient(circle at 92% 0,var(--sangre) 5px,transparent 6px),
+  linear-gradient(var(--sangre),var(--sangre)) top/100% 4px no-repeat;opacity:.9}
+
+.intro{text-align:center;padding:22px 4px 8px}
+.etiqueta{font-family:"Special Elite",monospace;color:var(--sangre2);letter-spacing:.18em;font-size:13px;text-transform:uppercase}
+h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(28px,8vw,42px);line-height:1.1;margin:10px 0 12px;text-shadow:0 0 18px rgba(179,18,27,.55),0 2px 0 #000}
+.intro p{color:var(--gris);max-width:30em;margin:0 auto}
+.intro strong{color:var(--hueso)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
+.chip{font-size:13px;border:1px solid var(--borde);background:rgba(179,18,27,.08);padding:5px 11px;border-radius:999px;color:var(--hueso)}
+
+/* aviso navegador interno */
+.aviso-app{display:none;margin:18px 0 6px;border:2px solid var(--sangre2);background:#2a0a0d;border-radius:14px;padding:16px;animation:latido 1.6s ease-in-out infinite}
+.aviso-app.ver{display:block}
+.aviso-app b{color:#fff}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(224,32,43,.5)}50%{box-shadow:0 0 0 8px rgba(224,32,43,0)}}
+
+/* regla de oro */
+.regla{margin:22px 0 8px;border-left:4px solid var(--sangre);background:linear-gradient(90deg,rgba(179,18,27,.16),transparent);padding:14px 16px;border-radius:0 10px 10px 0}
+.regla h2{font-family:"Special Elite",monospace;font-size:16px;color:#fff;letter-spacing:.06em;margin-bottom:6px}
+.regla ul{list-style:none}
+.regla li{padding-left:1.4em;position:relative;margin:4px 0;color:#d9cfc2}
+.regla li::before{content:"✝";position:absolute;left:0;color:var(--sangre2)}
+
+/* pasos */
+.paso{position:relative;margin:26px 0 0;background:linear-gradient(180deg,var(--tarjeta),#0d0809);border:1px solid var(--borde);border-radius:18px;padding:20px 18px 18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.paso::before{content:attr(data-n);position:absolute;right:-6px;top:-30px;font:900 120px/1 Cinzel,serif;color:rgba(179,18,27,.13);pointer-events:none}
+.paso.hecho{border-color:#1f5a33}
+.paso.hecho .estado{display:inline-flex}
+.paso-cab{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.num{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:900 20px Cinzel,serif;background:radial-gradient(circle at 35% 30%,var(--sangre2),#5c0609);color:#fff;box-shadow:0 0 16px rgba(224,32,43,.45)}
+.paso.hecho .num{background:radial-gradient(circle at 35% 30%,#4fd27d,#145c2c);box-shadow:0 0 14px rgba(63,191,106,.4)}
+.paso h3{font-family:Cinzel,serif;font-size:21px;line-height:1.2}
+.estado{display:none;align-items:center;gap:6px;font-size:13px;color:var(--verde);margin-left:auto;white-space:nowrap}
+.paso p{color:#d6ccbf;margin:8px 0}
+.paso ol{margin:10px 0 4px 1.25em;color:#d6ccbf}
+.paso ol li{margin:5px 0;padding-left:2px}
+.paso b{color:#fff}
+.boton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;margin:16px 0 8px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;
+  font:800 19px Inter,sans-serif;letter-spacing:.02em;color:#fff;text-decoration:none;text-transform:uppercase;
+  background:linear-gradient(180deg,#d4202a,#8a0d14);box-shadow:0 6px 0 #4a0508,0 12px 26px rgba(179,18,27,.45);transition:transform .08s}
+.boton:active{transform:translateY(4px);box-shadow:0 2px 0 #4a0508,0 6px 14px rgba(179,18,27,.4)}
+.boton svg{width:24px;height:24px;flex:none}
+.copiar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:12px;border:1px dashed #5a2a2c;background:transparent;color:var(--gris);font:600 14px Inter,sans-serif;cursor:pointer}
+.copiar.ok{color:var(--verde);border-color:#1f5a33}
+.ojo{margin-top:12px;font-size:15px;border-radius:12px;padding:11px 13px;background:rgba(0,0,0,.35);border:1px solid #2b1a1b;color:#cfc4b6}
+.ojo.rojo{border-color:#6a1a1e;background:rgba(120,10,16,.18)}
+.ojo.verde{border-color:#1f5a33;background:rgba(30,90,50,.15)}
+.reloj{font-family:"Special Elite",monospace;color:var(--sangre2)}
+.marcar{display:block;margin:12px auto 0;background:none;border:0;color:var(--gris);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+
+/* galería */
+.galeria{margin:40px -16px 0;padding:0 16px}
+.galeria h2,.ayuda h2{font-family:Cinzel,serif;font-size:24px;text-align:center;margin-bottom:6px}
+.galeria .sub{text-align:center;color:var(--gris);font-family:"Special Elite",monospace;font-size:14px;margin-bottom:14px}
+.carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.carrusel figure{flex:0 0 86%;scroll-snap-align:center;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--borde)}
+.carrusel img{width:100%;aspect-ratio:900/495;object-fit:cover}
+.carrusel figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-family:"Special Elite",monospace;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+
+/* ayuda */
+.ayuda{margin-top:40px}
+details{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";color:var(--sangre2);font:900 20px/1 Cinzel,serif;flex:none;margin-top:1px}
+details[open] summary::before{content:"–"}
+details div{padding:0 16px 14px 40px;color:#d0c6b9;font-size:15.5px}
+details div p{margin:6px 0}
+
+.final{text-align:center;margin-top:44px;color:var(--gris);font-size:14px}
+.final img{width:92px;height:92px;border-radius:20px;margin:0 auto 12px;box-shadow:0 0 30px rgba(179,18,27,.35)}
+.final .grande{font-family:Cinzel,serif;color:var(--hueso);font-size:20px;margin-bottom:4px}
+.final a{color:var(--gris)}
+.mayores{display:inline-block;margin-top:10px;border:1px solid var(--sangre);color:var(--sangre2);border-radius:6px;padding:2px 8px;font-weight:800;font-size:13px}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="niebla"></div><div class="vineta"></div>
+<main>
+
+  <header class="portada"><picture><source media="(max-width:600px)" srcset="probar/icono.jpg"><img src="probar/portada.jpg" alt="Behind the Glass — juego de terror" width="1024" height="500"></picture></header>
+  <div class="goteo" aria-hidden="true"></div>
+
+  <section class="intro">
+    <div class="etiqueta">Prueba cerrada · Solo por invitación</div>
+    <h1>Entra antes que nadie.<br>Si te atreves.</h1>
+    <p>Fuiste invitado a probar <strong>Behind the Glass</strong>, un juego de terror para Android. Para ti es <strong>GRATIS</strong>. Sigue los <strong>3 botones en orden</strong>: toma unos 10 minutos.</p>
+    <div class="chips"><span class="chip">📱 Android</span><span class="chip">💾 2 GB libres</span><span class="chip">📶 Mejor con Wi-Fi</span><span class="chip">🔞 Mayores de 18</span></div>
+  </section>
+
+  <div class="aviso-app" id="avisoApp" role="alert">
+    <p>⚠️ <b>Estás viendo esta página dentro de WhatsApp (o de otra app).</b> Así los botones pueden fallar.</p>
+    <p style="margin-top:8px">Toca los <b>3 puntos ⋮</b> de arriba a la derecha y elige <b>“Abrir en Chrome”</b>. O pulsa este botón:</p>
+    <a class="boton" id="abrirEnChrome" href="#">Abrir esta página en Chrome</a>
+  </div>
+
+  <section class="regla">
+    <h2>ANTES DE EMPEZAR</h2>
+    <ul>
+      <li>Usa el <b>mismo Gmail</b> que tienes en el Play Store de tu celular.</li>
+      <li>Los botones abren todo en <b>Chrome</b>. Si alguna vez se abre el <b>Play Store</b> y se queda en <b>negro</b>, ciérralo con la <b>X</b> y vuelve a esta página.</li>
+      <li>Si te sales, vuelve a abrir este mismo enlace: la página recuerda los pasos que ya hiciste.</li>
+    </ul>
+  </section>
+
+  <!-- PASO 1 -->
+  <section class="paso" id="p1" data-n="1">
+    <div class="paso-cab"><div class="num">1</div><h3>Únete al grupo</h3><span class="estado">✔ Hecho</span></div>
+    <p>Así Google sabe que eres de los verificadores.</p>
+    <a class="boton" data-paso="1" data-url="https://groups.google.com/g/behind-the-glass-verificadores" href="https://groups.google.com/g/behind-the-glass-verificadores">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm-8 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3Zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4Zm8 0c-.3 0-.7 0-1.1.1A4.7 4.7 0 0 1 17 17v3h7v-3c0-2.7-5.3-4-8-4Z"/></svg>
+      Unirme al grupo
+    </a>
+    <ol>
+      <li>En la página que se abre, mira arriba a la derecha que sea <b>tu Gmail</b> (si te pide iniciar sesión, entra con ese Gmail).</li>
+      <li>Pulsa el botón <b>“Unirse al grupo”</b> y confirma si te lo pide.</li>
+      <li>Si ves <b>“Abandonar grupo”</b> o “Eres miembro”, <b>ya estás dentro</b>. No pulses abandonar.</li>
+      <li>Vuelve a esta página (botón atrás o pestañas de Chrome).</li>
+    </ol>
+    <button class="copiar" data-copiar="https://groups.google.com/g/behind-the-glass-verificadores">📋 ¿El botón no funciona? Copia el enlace y pégalo en Chrome</button>
+    <button class="marcar" data-marcar="1">Ya lo hice, marcar como hecho</button>
+  </section>
+
+  <!-- PASO 2 -->
+  <section class="paso" id="p2" data-n="2">
+    <div class="paso-cab"><div class="num">2</div><h3>Hazte verificador</h3><span class="estado">✔ Hecho</span></div>
+    <p>Espera unos <b>5 minutos</b> después del paso 1: Google tarda un poco en reconocerte. <span class="reloj" id="reloj"></span></p>
+    <a class="boton" data-paso="2" data-url="https://play.google.com/apps/testing/com.diegozgamer.time" href="https://play.google.com/apps/testing/com.diegozgamer.time">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5Zm-1.5 15.5-4-4 1.4-1.4 2.6 2.6 6.1-6.1 1.4 1.4Z"/></svg>
+      Ser verificador
+    </a>
+    <ol>
+      <li>Pulsa <b>“Convertirse en verificador”</b> (en inglés: “Become a tester”).</li>
+      <li>Debe salir un mensaje de que <b>ya eres verificador</b>.</li>
+      <li><b>NO pulses</b> “Descargar en Google Play” de esa página. Vuelve aquí y ve al paso 3.</li>
+    </ol>
+    <div class="ojo rojo">😱 <b>¿Sale “página no existe” o “no encontrada”?</b> Espera 5 minutos más y vuelve a pulsar el botón. Si sigue igual, revisa que el Gmail de arriba a la derecha sea el mismo con el que te uniste al grupo.</div>
+    <button class="copiar" data-copiar="https://play.google.com/apps/testing/com.diegozgamer.time">📋 ¿El botón no funciona? Copia el enlace y pégalo en Chrome</button>
+    <button class="marcar" data-marcar="2">Ya lo hice, marcar como hecho</button>
+  </section>
+
+  <!-- PASO 3 -->
+  <section class="paso" id="p3" data-n="3">
+    <div class="paso-cab"><div class="num">3</div><h3>Descarga el juego</h3><span class="estado">✔ Hecho</span></div>
+    <p>Verás un precio, pero <b>a ti no te cobran nada</b>: como verificador pagas con una tarjeta de prueba.</p>
+    <a class="boton" data-paso="3" data-url="https://play.google.com/store/apps/details?id=com.diegozgamer.time" href="https://play.google.com/store/apps/details?id=com.diegozgamer.time">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5Zm7-3 5-5-1.4-1.4-2.6 2.6V3h-2v10.2l-2.6-2.6L7 12Z"/></svg>
+      Descargar el juego
+    </a>
+    <ol>
+      <li>Pulsa el botón verde (<b>Comprar / Instalar</b>). Si te pide la <b>huella</b> o la clave, ponla.</li>
+      <li>Si te deja elegir cómo pagar, elige <b>“Tarjeta de prueba, siempre se aprueba”</b> y confirma.</li>
+      <li>Si se abre el Play Store y <b>se queda en negro</b>: tranquilo, es normal. Ciérralo con la <b>X</b> y vuelve a Chrome.</li>
+      <li><b>Recarga</b> la página del juego. Si ahora dice <b>“Instalar en más dispositivos”</b>, <b>¡ya es tuyo!</b> El juego se descarga <b>solo</b> en tu celular en unos minutos (pesa unos 400 MB). Mira la barra de notificaciones.</li>
+      <li>Si a los 15 minutos no aparece, pulsa <b>“Instalar en más dispositivos”</b> → elige tu celular → <b>Instalar</b>.</li>
+    </ol>
+    <div class="ojo rojo">💳 <b>MUY IMPORTANTE:</b> si solo te aparece tu tarjeta real, Nequi, PSE o un cobro de verdad, <b>NO compres</b> y avísale a quien te envió este enlace.</div>
+    <button class="copiar" data-copiar="https://play.google.com/store/apps/details?id=com.diegozgamer.time">📋 ¿El botón no funciona? Copia el enlace y pégalo en Chrome</button>
+    <button class="marcar" data-marcar="3">Ya lo tengo instalado, marcar como hecho</button>
+  </section>
+
+  <!-- PASO FINAL -->
+  <section class="paso" id="p4" data-n="✝">
+    <div class="paso-cab"><div class="num">✝</div><h3>Juega… y no lo borres</h3></div>
+    <ol>
+      <li>Abre <b>Behind the Glass</b> desde tu celular y juega un rato. Sube el volumen y apaga la luz.</li>
+      <li><b>Déjalo instalado al menos 14 días</b> y ábrelo de vez en cuando. Si lo desinstalas antes, no cuenta.</li>
+      <li>Si algo falla, avísale a quien te envió este enlace (mejor con una captura de pantalla).</li>
+    </ol>
+    <div class="ojo verde">🙏 Con tu ayuda el juego podrá salir para todo el mundo en Google Play. ¡Gracias!</div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="galeria">
+    <h2>Lo que te espera</h2>
+    <div class="sub">Un niño. Una casa. Un hombre que no lo deja salir.</div>
+    <div class="carrusel">
+      <figure><img src="probar/casa.jpg" alt="La casa en mitad del bosque" loading="lazy" width="900" height="495"><figcaption>La casa no tiene vecinos.</figcaption></figure>
+      <figure><img src="probar/atico.jpg" alt="El ático" loading="lazy" width="900" height="495"><figcaption>¿Dónde estoy?</figcaption></figure>
+      <figure><img src="probar/miedo.jpg" alt="El niño escondido" loading="lazy" width="900" height="495"><figcaption>No hagas ruido.</figcaption></figure>
+      <figure><img src="probar/escalera.jpg" alt="La escalera" loading="lazy" width="900" height="495"><figcaption>Él siempre está arriba.</figcaption></figure>
+      <figure><img src="probar/bosque.jpg" alt="El bosque nevado" loading="lazy" width="900" height="495"><figcaption>Fuera, el bosque tampoco perdona.</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- AYUDA -->
+  <section class="ayuda">
+    <h2>¿Algo salió mal?</h2>
+    <details><summary>Se abre el Play Store y se queda en negro / cargando</summary><div>
+      <p>Es un fallo de Google, no del juego. Cierra esa ventana con la <b>X</b> y vuelve a esta página en Chrome. Si la compra ya se hizo, la página del juego dirá “Instalar en más dispositivos”.</p>
+      <p>Si pasa siempre: <b>Ajustes → Aplicaciones → Google Play Store → Almacenamiento → Borrar caché</b>, reinicia el celular y prueba otra vez.</p></div></details>
+    <details><summary>En el paso 2 sale “página no existe” o “no encontrada”</summary><div>
+      <p>1) Espera 5–10 minutos después de unirte al grupo y vuelve a intentarlo.</p>
+      <p>2) Mira el círculo de arriba a la derecha en Chrome: tiene que ser el <b>mismo Gmail</b> con el que te uniste al grupo y que usas en el Play Store. Si tienes varias cuentas, cambia a la correcta.</p>
+      <p>3) Vuelve al paso 1 y comprueba que diga “Abandonar grupo” (eso significa que estás dentro).</p></div></details>
+    <details><summary>Los botones me abren todo dentro de WhatsApp</summary><div>
+      <p>Toca los 3 puntos ⋮ de arriba y elige “Abrir en Chrome”. Desde Chrome, los botones funcionan bien.</p>
+      <p>Si no tienes Chrome, usa el botón “Copiar enlace” de cada paso y pégalo en la barra de direcciones de tu navegador.</p></div></details>
+    <details><summary>Me pide pagar con mi tarjeta real</summary><div>
+      <p><b>No pagues.</b> Significa que todavía no estás como verificador. Revisa los pasos 1 y 2 (mismo Gmail) y avísale a quien te envió el enlace.</p></div></details>
+    <details><summary>Dice que no es compatible con mi celular</summary><div>
+      <p>El juego necesita un Android de 64 bits relativamente reciente. Avísale a quien te envió el enlace qué celular tienes.</p></div></details>
+    <details><summary>Tengo iPhone</summary><div>
+      <p>Por ahora el juego solo existe para Android. ¡Gracias de todas formas!</p></div></details>
+    <details><summary>¿Cómo sé que ya terminé?</summary><div>
+      <p>Cuando el icono de <b>Behind the Glass</b> aparece en tu celular y el juego abre. Desde ahí solo tienes que dejarlo instalado 14 días.</p></div></details>
+  </section>
+
+  <footer class="final">
+    <img src="probar/icono.jpg" alt="Icono de Behind the Glass" width="92" height="92" loading="lazy">
+    <div class="grande">BEHIND THE GLASS</div>
+    <div>Un juego de <b>DiegoZ Gamer</b></div>
+    <div class="mayores">+18</div>
+    <p style="margin-top:14px"><a href="index.html">Política de privacidad</a> · <a href="cluf.html">Condiciones de uso</a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var dentroDeApp = /WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|Telegram|; wv\)/i.test(ua);
+
+  // Abrir un enlace obligatoriamente en Chrome (Android). Si no hay Chrome, abre normal.
+  function enChrome(url){
+    var sinEsquema = url.replace(/^https?:\/\//, "");
+    return "intent://" + sinEsquema + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
+  }
+
+  if (dentroDeApp) {
+    document.getElementById("avisoApp").classList.add("ver");
+    var b = document.getElementById("abrirEnChrome");
+    b.href = android ? enChrome(location.href) : location.href;
+  }
+
+  // Progreso guardado en el celular
+  var CLAVE = "btg_pasos";
+  var hechos = {};
+  try { hechos = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch(e) {}
+  function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch(e) {} }
+  function pintar(){
+    ["1","2","3"].forEach(function(n){
+      var p = document.getElementById("p" + n);
+      if (hechos[n]) p.classList.add("hecho"); else p.classList.remove("hecho");
+    });
+    relojPaso2();
+  }
+  function marcar(n){
+    if (!hechos[n]) { hechos[n] = Date.now(); guardar(); }
+    pintar();
+  }
+
+  // Botones grandes
+  document.querySelectorAll("a.boton[data-url]").forEach(function(a){
+    var url = a.getAttribute("data-url");
+    // Dentro de WhatsApp/otra app o desde Chrome: forzar Chrome para que no lo capture el Play Store
+    if (android) a.href = enChrome(url);
+    a.addEventListener("click", function(){ marcar(a.getAttribute("data-paso")); });
+  });
+
+  document.querySelectorAll("[data-marcar]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = b.getAttribute("data-marcar");
+      if (hechos[n]) { delete hechos[n]; guardar(); pintar(); } else marcar(n);
+    });
+  });
+
+  // Copiar enlace
+  document.querySelectorAll("[data-copiar]").forEach(function(b){
+    var texto = b.textContent;
+    b.addEventListener("click", function(){
+      var url = b.getAttribute("data-copiar");
+      function ok(){ b.classList.add("ok"); b.textContent = "✔ Copiado. Ahora abre Chrome y pégalo arriba, en la barra de direcciones"; setTimeout(function(){ b.classList.remove("ok"); b.textContent = texto; }, 6000); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok, function(){ prompt("Copia este enlace:", url); });
+      } else { prompt("Copia este enlace:", url); }
+    });
+  });
+
+  // Cuenta atrás de 5 minutos tras el paso 1
+  var temporizador = null;
+  function relojPaso2(){
+    var el = document.getElementById("reloj");
+    clearInterval(temporizador);
+    if (!hechos["1"] || hechos["2"]) { el.textContent = ""; return; }
+    function tic(){
+      var resta = 5*60*1000 - (Date.now() - hechos["1"]);
+      if (resta <= 0) { el.textContent = "Ya puedes seguir ➜"; clearInterval(temporizador); return; }
+      var m = Math.floor(resta/60000), s = Math.floor((resta%60000)/1000);
+      el.textContent = "Puedes seguir en " + m + ":" + (s<10?"0":"") + s;
+    }
+    tic(); temporizador = setInterval(tic, 1000);
+  }
+
+  pintar();
+})();
+</script>
+</body>
+</html>
