@@ -255,6 +255,41 @@ details div p{margin:6px 0}
 .ultimo{margin-top:26px;font:15px "Special Elite",monospace;color:#5d534d;letter-spacing:.1em}
 .ultimo span{color:var(--sangre2)}
 
+
+/* ---------- imágenes de cine (renders 4K del juego) ---------- */
+.escena{position:relative;margin:30px -16px 0;overflow:hidden;background:#000}
+.escena img{width:100%;height:auto;aspect-ratio:1/1;max-height:80vh;object-fit:cover;object-position:38% 62%;animation:acerca 20s ease-in-out infinite alternate}
+.escena::after{content:"";position:absolute;inset:0;background:linear-gradient(#050304,transparent 22%,transparent 70%,#050304);pointer-events:none}
+.escena .vaho2{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 45% at 50% 62%,transparent 40%,rgba(190,205,215,.12) 75%);mix-blend-mode:screen;animation:respira 4s infinite}
+.escena .pie{position:absolute;left:0;right:0;bottom:16px;z-index:2;text-align:center;font:clamp(18px,5vw,24px) "Special Elite",monospace;color:#efe6da;text-shadow:0 2px 10px #000}
+.escena .pie span{color:var(--sangre2)}
+.escena .destello{position:absolute;left:24%;top:50%;width:16%;height:30%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,240,230,.35),transparent);opacity:0;animation:aparicion 7s infinite}
+@keyframes aparicion{0%,80%,100%{opacity:0}82%{opacity:1}84%{opacity:0}86%{opacity:.8}88%{opacity:0}}
+.corte{position:relative;height:clamp(240px,62vw,420px);margin:30px -16px 0;overflow:hidden;background:#000;cursor:zoom-in}
+.corte img{position:absolute;left:0;width:100%;height:150%;top:-25%;object-fit:cover;object-position:var(--op,50% 50%);will-change:transform;transform:translate3d(0,var(--par,0),0) scale(1.05)}
+.corte::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#050304,transparent 25%,transparent 70%,#050304);pointer-events:none}
+.corte::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);opacity:.35}
+.corte .pie{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;font:clamp(17px,4.8vw,22px) "Special Elite",monospace;color:#efe6da;text-shadow:0 2px 10px #000}
+.corte .pie small{display:block;font-size:11px;letter-spacing:.25em;color:var(--sangre2);margin-bottom:2px}
+.corte.sacudon img{animation:sacudon .5s steps(2) 1}
+@keyframes sacudon{25%{transform:translate3d(-6px,var(--par,0),0) scale(1.08);filter:invert(1) contrast(2)}50%{transform:translate3d(5px,var(--par,0),0) scale(1.05);filter:none}75%{filter:brightness(.3)}}
+.cine{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 16px;margin:0 -16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cine::-webkit-scrollbar{display:none}
+.cine figure{flex:0 0 74%;max-width:330px;scroll-snap-align:center;position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid #2a1416;box-shadow:0 14px 30px rgba(0,0,0,.8);cursor:zoom-in}
+.cine img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;transition:transform 6s ease-out}
+.cine figure.activa img{transform:scale(1.1)}
+.cine figure::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.92));pointer-events:none}
+.cine figcaption{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;font:19px/1.25 "Special Elite",monospace;color:#efe6da}
+.cine figcaption small{display:block;font-size:11px;letter-spacing:.25em;color:var(--sangre2);margin-bottom:4px}
+.cine .rec{position:absolute;top:12px;left:12px;z-index:2;font:700 11px Inter;letter-spacing:.12em;color:#fff;display:flex;align-items:center;gap:6px;text-shadow:0 1px 3px #000}
+.cine .rec::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 8px #ff2a2a;animation:cursor 1s steps(1) infinite}
+.cine .hora{position:absolute;top:12px;right:12px;z-index:2;font:11px "Special Elite",monospace;color:#fff;opacity:.8}
+.visor{position:fixed;inset:0;z-index:75;background:#000;display:grid;place-items:center;cursor:zoom-out}
+.visor[hidden]{display:none}
+.visor img{max-width:100%;max-height:100%;object-fit:contain;animation:entra .4s ease-out}
+.visor .x{position:absolute;top:10px;right:14px;color:#fff;font-size:32px;text-shadow:0 0 6px #000;z-index:2}
+.visor .cargando{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:12px "Special Elite",monospace;color:#888;letter-spacing:.2em}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.paso{opacity:1;transform:none}.rayas path{stroke-dashoffset:0}.manos .m,.escrito{opacity:.6;stroke-dashoffset:0}}
 </style>
 </head>
@@ -311,6 +346,12 @@ details div p{margin:6px 0}
     <div class="rayas" data-ver><svg viewBox="0 0 130 34"><path pathLength="1" d="M6 3v28"/><path pathLength="1" d="M16 2v29"/><path pathLength="1" d="M26 4v27"/><path pathLength="1" d="M36 3v28"/><path pathLength="1" d="M1 26 41 6"/><path pathLength="1" d="M60 3v28"/><path pathLength="1" d="M70 4v27"/><path pathLength="1" d="M80 2v29"/></svg><span>días sin salir</span></div>
   </section>
 
+  <section class="escena">
+    <img src="probar/cine/ventana_1080.webp" srcset="probar/cine/ventana_1080.webp 1080w, probar/cine/ventana_2160.webp 2160w" sizes="100vw" alt="El niño mira desde la ventana de la casa" loading="lazy" decoding="async" data-grande="probar/cine/ventana_2160.webp">
+    <div class="vaho2"></div><div class="destello"></div>
+    <div class="pie">Sigue ahí. <span>Detrás del vidrio.</span></div>
+  </section>
+
   <div class="aviso-app" id="avisoApp" role="alert">
     <p>⚠️ <b>Estás viendo esta página dentro de WhatsApp (o de otra app).</b> Así los botones pueden fallar.</p>
     <p style="margin-top:8px">Toca los <b>3 puntos ⋮</b> de arriba a la derecha y elige <b>“Abrir en Chrome”</b>. O pulsa este botón:</p>
@@ -344,6 +385,8 @@ details div p{margin:6px 0}
     <button class="marcar" data-marcar="1">Ya lo hice, marcar como hecho</button>
   </section>
 
+  <div class="corte" style="--op:50% 16%" data-corte><img src="probar/cine/escalera_1080.webp" srcset="probar/cine/escalera_1080.webp 1080w, probar/cine/escalera_2160.webp 2160w" sizes="100vw" alt="Ya sube por la escalera." loading="lazy" decoding="async" data-grande="probar/cine/escalera_2160.webp"><div class="pie"><small>CÁMARA 2 · ESCALERA</small>Ya sube por la escalera.</div></div>
+
   <!-- PASO 2 -->
   <section class="paso" id="p2" data-n="2" data-ver>
     <div class="paso-cab"><div class="num">2</div><h3>Hazte verificador</h3><span class="estado">✔ Hecho</span></div>
@@ -361,6 +404,8 @@ details div p{margin:6px 0}
     <button class="copiar" data-copiar="https://play.google.com/apps/testing/com.diegozgamer.time">📋 ¿El botón no funciona? Copia el enlace y pégalo en Chrome</button>
     <button class="marcar" data-marcar="2">Ya lo hice, marcar como hecho</button>
   </section>
+
+  <div class="corte" style="--op:50% 45%" data-corte><img src="probar/cine/pasillo_1080.webp" srcset="probar/cine/pasillo_1080.webp 1080w, probar/cine/pasillo_2160.webp 2160w" sizes="100vw" alt="Al fondo del pasillo hay alguien." loading="lazy" decoding="async" data-grande="probar/cine/pasillo_2160.webp"><div class="pie"><small>CÁMARA 3 · PASILLO</small>Al fondo del pasillo hay alguien.</div></div>
 
   <!-- PASO 3 -->
   <section class="paso" id="p3" data-n="3" data-ver>
@@ -401,6 +446,8 @@ details div p{margin:6px 0}
     <button class="marcar" data-marcar="3">Ya lo tengo instalado, marcar como hecho</button>
   </section>
 
+  <div class="corte" style="--op:50% 42%" data-corte><img src="probar/cine/marcas_1080.webp" srcset="probar/cine/marcas_1080.webp 1080w, probar/cine/marcas_2160.webp 2160w" sizes="100vw" alt="Cada raya es un día." loading="lazy" decoding="async" data-grande="probar/cine/marcas_2160.webp"><div class="pie"><small>CÁMARA 4 · BAÑO</small>Cada raya es un día.</div></div>
+
   <!-- PASO FINAL -->
   <section class="paso" id="p4" data-n="✝" data-ver>
     <div class="paso-cab"><div class="num">✝</div><h3>Juega… y no lo borres</h3></div>
@@ -415,16 +462,17 @@ details div p{margin:6px 0}
 
   <!-- GALERÍA -->
   <section class="galeria">
-    <h2>Fotos del ático</h2>
-    <div class="sub">Un niño. Una casa. Un hombre que no lo deja salir.</div>
-    <div class="carrusel">
-      <figure><div class="foto"><img src="probar/casa.jpg" alt="La casa en mitad del bosque" loading="lazy" width="900" height="495"></div><figcaption>La casa no tiene vecinos.</figcaption></figure>
-      <figure><div class="foto"><img src="probar/atico.jpg" alt="El ático" loading="lazy" width="900" height="495" style="--fd:1.5s"></div><figcaption>¿Dónde estoy?</figcaption></figure>
-      <figure><div class="foto"><img src="probar/miedo.jpg" alt="El niño escondido" loading="lazy" width="900" height="495" style="--fd:3s"></div><figcaption>No hagas ruido.</figcaption></figure>
-      <figure><div class="foto"><img src="probar/escalera.jpg" alt="La escalera" loading="lazy" width="900" height="495" style="--fd:4.5s"></div><figcaption>Él siempre está arriba.</figcaption></figure>
-      <figure><div class="foto"><img src="probar/bosque.jpg" alt="El bosque nevado" loading="lazy" width="900" height="495" style="--fd:2.2s"></div><figcaption>Fuera, el bosque tampoco perdona.</figcaption></figure>
+    <h2>Lo que vas a ver</h2>
+    <div class="sub">Imágenes reales del juego · calidad Épica 4K</div>
+    <div class="cine" id="cine">
+      <figure><span class="rec">REC</span><span class="hora">03:12</span><img src="probar/cine/puerta_1080.webp" srcset="probar/cine/puerta_1080.webp 1080w, probar/cine/puerta_2160.webp 2160w" sizes="(max-width:450px) 74vw, 330px" alt="Él siempre está en la puerta." loading="lazy" decoding="async" data-grande="probar/cine/puerta_2160.webp"><figcaption><small>CÁMARA 05</small>Él siempre está en la puerta.</figcaption></figure>
+      <figure><span class="rec">REC</span><span class="hora">03:14</span><img src="probar/cine/sotano_1080.webp" srcset="probar/cine/sotano_1080.webp 1080w, probar/cine/sotano_2160.webp 2160w" sizes="(max-width:450px) 74vw, 330px" alt="En el sótano nunca estás solo." loading="lazy" decoding="async" data-grande="probar/cine/sotano_2160.webp"><figcaption><small>CÁMARA 06</small>En el sótano nunca estás solo.</figcaption></figure>
+      <figure><span class="rec">REC</span><span class="hora">03:15</span><img src="probar/cine/ataque_1080.webp" srcset="probar/cine/ataque_1080.webp 1080w, probar/cine/ataque_2160.webp 2160w" sizes="(max-width:450px) 74vw, 330px" alt="No corras. Ya te vio." loading="lazy" decoding="async" data-grande="probar/cine/ataque_2160.webp"><figcaption><small>CÁMARA 07</small>No corras. Ya te vio.</figcaption></figure>
+      <figure><span class="rec">REC</span><span class="hora">03:21</span><img src="probar/cine/porche_1080.webp" srcset="probar/cine/porche_1080.webp 1080w, probar/cine/porche_2160.webp 2160w" sizes="(max-width:450px) 74vw, 330px" alt="La luz del porche no te salva." loading="lazy" decoding="async" data-grande="probar/cine/porche_2160.webp"><figcaption><small>CÁMARA 08</small>La luz del porche no te salva.</figcaption></figure>
+      <figure><span class="rec">REC</span><span class="hora">03:33</span><img src="probar/cine/puente_1080.webp" srcset="probar/cine/puente_1080.webp 1080w, probar/cine/puente_2160.webp 2160w" sizes="(max-width:450px) 74vw, 330px" alt="Al otro lado del puente te espera." loading="lazy" decoding="async" data-grande="probar/cine/puente_2160.webp"><figcaption><small>CÁMARA 09</small>Al otro lado del puente te espera.</figcaption></figure>
+      <figure><span class="rec">REC</span><span class="hora">03:47</span><img src="probar/cine/espejo_1080.webp" srcset="probar/cine/espejo_1080.webp 1080w, probar/cine/espejo_2160.webp 2160w" sizes="(max-width:450px) 74vw, 330px" alt="No mires el espejo." loading="lazy" decoding="async" data-grande="probar/cine/espejo_2160.webp"><figcaption><small>CÁMARA 10</small>No mires el espejo.</figcaption></figure>
     </div>
-    <div class="desliza">← desliza →</div>
+    <div class="desliza">← desliza · toca para verla en grande →</div>
   </section>
 
   <!-- AYUDA -->
@@ -462,6 +510,8 @@ details div p{margin:6px 0}
     <div class="ultimo">él sabe que estás leyendo esto<span>.</span></div>
   </footer>
 </main>
+
+<div class="visor" id="visor" hidden><span class="x">×</span><img alt=""><div class="cargando">cargando en 4K…</div></div>
 
 <!-- ventana: pestaña nueva obligatoria -->
 <div class="modal" id="modal3" hidden role="dialog" aria-modal="true" aria-labelledby="m3t">
@@ -589,6 +639,17 @@ details div p{margin:6px 0}
   });
   pintar();
 
+  // ---------- visor 4K ----------
+  var visor = document.getElementById("visor"), vimg = visor.querySelector("img"), vcar = visor.querySelector(".cargando");
+  document.querySelectorAll(".cine figure, .corte").forEach(function(f){
+    f.addEventListener("click", function(){
+      var im = f.querySelector("img"); vimg.src = im.currentSrc || im.src; vcar.style.display = "block";
+      var g = new Image(); g.onload = function(){ vimg.src = g.src; vcar.style.display = "none"; }; g.src = im.getAttribute("data-grande");
+      visor.hidden = false;
+    });
+  });
+  visor.addEventListener("click", function(){ visor.hidden = true; vimg.removeAttribute("src"); });
+
   // ---------- aparecer al hacer scroll ----------
   var marcados = document.querySelectorAll("[data-ver], .rayas");
   if ("IntersectionObserver" in window && !quieto) {
@@ -597,6 +658,27 @@ details div p{margin:6px 0}
   } else marcados.forEach(function(m){ m.classList.add("visto"); });
 
   if (quieto) return;
+
+
+  // ---------- paralaje y sacudones de los cortes ----------
+  var cortes = [].slice.call(document.querySelectorAll("[data-corte]")), pend = false;
+  function paralaje(){
+    pend = false; var vh = innerHeight;
+    cortes.forEach(function(c){
+      var r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
+      var t = (r.top + r.height/2 - vh/2) / vh; c.style.setProperty("--par", (t*-60).toFixed(1) + "px");
+    });
+  }
+  addEventListener("scroll", function(){ if (!pend) { pend = true; requestAnimationFrame(paralaje); } }, {passive:true});
+  paralaje();
+  if ("IntersectionObserver" in window) {
+    var io2 = new IntersectionObserver(function(es){ es.forEach(function(en){
+      if (en.isIntersecting && en.target.hasAttribute("data-corte")) { var c = en.target; setTimeout(function(){ c.classList.remove("sacudon"); void c.offsetWidth; c.classList.add("sacudon"); }, 500); }
+      if (en.target.tagName === "FIGURE") en.target.classList.toggle("activa", en.isIntersecting);
+    }); }, {threshold:.6});
+    cortes.forEach(function(c){ io2.observe(c); });
+    document.querySelectorAll(".cine figure").forEach(function(f){ io2.observe(f); });
+  }
 
   // ---------- gotas en el vidrio ----------
   var gotas = document.getElementById("gotas");
