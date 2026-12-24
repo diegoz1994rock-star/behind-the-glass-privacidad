@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prueba Behind the Glass — Verificadores</title>
 <meta name="description" content="Prueba gratis el juego de terror Behind the Glass antes que nadie. Tres botones y listo.">
-<meta name="theme-color" content="#070405">
+<meta name="theme-color" content="#050304">
 <meta property="og:title" content="Behind the Glass — Pruébalo antes que nadie">
 <meta property="og:description" content="Juego de terror para Android. Gratis para verificadores. Abre el enlace y sigue los 3 botones.">
 <meta property="og:image" content="https://diegoz1994rock-star.github.io/behind-the-glass-privacidad/probar/portada.jpg">
@@ -13,130 +13,302 @@
 <link rel="icon" href="probar/icono192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Special+Elite&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Special+Elite&family=Rubik+Wet+Paint&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --negro:#070405; --carbon:#110b0c; --tarjeta:#160e0f; --borde:#3a1517;
-  --sangre:#b3121b; --sangre2:#e0202b; --hueso:#e9e0d2; --gris:#a59a90; --verde:#3fbf6a;
+  --negro:#050304; --tarjeta:#120a0b; --borde:#3a1517;
+  --sangre:#a70f17; --sangre2:#e0202b; --hueso:#e9e0d2; --gris:#a59a90; --verde:#3fbf6a; --vidrio:rgba(200,215,225,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--negro);scroll-behavior:smooth}
 body{font:17px/1.55 Inter,system-ui,sans-serif;color:var(--hueso);background:var(--negro);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 img{display:block;max-width:100%}
 a{color:inherit}
+b{color:#fff}
 
-/* grano y niebla */
-body::before{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.09;
+/* ---------- capas de ambiente ---------- */
+body::before{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:60;opacity:.10;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grano 1s steps(4) infinite}
+  animation:grano .8s steps(4) infinite}
 @keyframes grano{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
-.niebla{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.35;
-  background:radial-gradient(60% 40% at 20% 80%,rgba(120,120,130,.18),transparent 70%),radial-gradient(50% 35% at 85% 60%,rgba(110,100,110,.14),transparent 70%);
-  animation:niebla 18s ease-in-out infinite alternate}
-@keyframes niebla{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
-.vineta{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.85))}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:59;opacity:.18;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.6) 0 1px,transparent 1px 3px)}
+.niebla{position:fixed;inset:-10%;pointer-events:none;z-index:1;opacity:.5;
+  background:radial-gradient(50% 30% at 15% 85%,rgba(140,140,155,.16),transparent 70%),radial-gradient(45% 30% at 85% 55%,rgba(120,110,125,.13),transparent 70%),radial-gradient(40% 25% at 50% 20%,rgba(120,120,130,.08),transparent 70%);
+  animation:niebla 22s ease-in-out infinite alternate}
+@keyframes niebla{from{transform:translateX(-7%) scale(1)}to{transform:translateX(7%) scale(1.08)}}
+.vineta{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(120% 85% at 50% 45%,transparent 50%,rgba(0,0,0,.9));animation:respira 5s ease-in-out infinite}
+@keyframes respira{50%{opacity:.75}}
+.apagon{position:fixed;inset:0;background:#000;z-index:58;pointer-events:none;opacity:0}
+.apagon.on{animation:apagon .7s steps(1) 1}
+@keyframes apagon{0%{opacity:.92}12%{opacity:0}22%{opacity:.85}30%{opacity:.1}45%{opacity:.95}70%{opacity:0}100%{opacity:0}}
 
-main{position:relative;z-index:3;max-width:640px;margin:0 auto;padding:0 16px 60px}
+/* sombra del hombre que cruza */
+.sombra{position:fixed;bottom:-10px;left:0;width:190px;height:420px;z-index:2;pointer-events:none;opacity:0;filter:blur(2px)}
+.sombra.pasa{animation:cruza 11s linear 1}
+@keyframes cruza{0%{transform:translateX(-220px);opacity:0}8%{opacity:.75}50%{transform:translateX(calc(50vw - 95px)) translateY(4px)}55%{transform:translateX(calc(50vw - 95px)) translateY(0)}92%{opacity:.75}100%{transform:translateX(calc(100vw + 40px));opacity:0}}
+.sombra svg{width:100%;height:100%;animation:paso .9s ease-in-out infinite}
+@keyframes paso{50%{transform:translateY(6px) rotate(.6deg)}}
 
-/* portada */
-.portada{position:relative;margin:0 -16px;overflow:hidden}
-.portada img{width:100%;height:auto;filter:contrast(1.08) saturate(.9);animation:parpadeo 7s infinite}
-.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(7,4,5,.1) 0%,transparent 40%,var(--negro) 100%)}
-@keyframes parpadeo{0%,91%,100%{filter:contrast(1.08) saturate(.9) brightness(1)}92%{filter:brightness(.35)}93%{filter:brightness(1.1)}94.5%{filter:brightness(.5)}96%{filter:contrast(1.08) brightness(1)}}
-.goteo{height:16px;margin:0 -16px;background:
-  radial-gradient(circle at 6% 0,var(--sangre) 7px,transparent 8px),radial-gradient(circle at 19% 0,var(--sangre) 4px,transparent 5px),
-  radial-gradient(circle at 37% 0,var(--sangre) 9px,transparent 10px),radial-gradient(circle at 58% 0,var(--sangre) 5px,transparent 6px),
-  radial-gradient(circle at 73% 0,var(--sangre) 8px,transparent 9px),radial-gradient(circle at 92% 0,var(--sangre) 5px,transparent 6px),
-  linear-gradient(var(--sangre),var(--sangre)) top/100% 4px no-repeat;opacity:.9}
+/* susurros */
+.susurro{position:fixed;z-index:3;pointer-events:none;font:22px/1.1 "Special Elite",monospace;color:#c9b8b0;opacity:0;white-space:nowrap;
+  text-shadow:0 0 8px rgba(255,255,255,.25);animation:susurro 5s ease-in-out forwards}
+@keyframes susurro{0%{opacity:0;filter:blur(8px);transform:translateY(8px) scale(.96)}25%{opacity:.55;filter:blur(.5px)}60%{opacity:.45;filter:blur(1px) ;transform:translate(3px,-4px)}100%{opacity:0;filter:blur(10px);transform:translateY(-16px) scale(1.04)}}
 
-.intro{text-align:center;padding:22px 4px 8px}
-.etiqueta{font-family:"Special Elite",monospace;color:var(--sangre2);letter-spacing:.18em;font-size:13px;text-transform:uppercase}
-h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(28px,8vw,42px);line-height:1.1;margin:10px 0 12px;text-shadow:0 0 18px rgba(179,18,27,.55),0 2px 0 #000}
+/* ---------- intro ---------- */
+.intro-negro{position:fixed;inset:0;z-index:80;background:#000;display:grid;place-items:center;text-align:center;padding:30px;cursor:pointer;transition:opacity .9s}
+.intro-negro.fuera{opacity:0;pointer-events:none}
+.intro-negro p{font:clamp(22px,6vw,34px)/1.3 "Special Elite",monospace;color:#d9cfc2;min-height:2.6em}
+.intro-negro p span{color:var(--sangre2);text-shadow:0 0 14px rgba(224,32,43,.7)}
+.intro-negro small{position:absolute;bottom:28px;left:0;right:0;color:#5d534d;font-size:13px;letter-spacing:.2em}
+.cursor{display:inline-block;width:.55em;border-bottom:3px solid #d9cfc2;animation:cursor .7s steps(1) infinite;margin-left:2px}
+@keyframes cursor{50%{opacity:0}}
+
+main{position:relative;z-index:5;max-width:640px;margin:0 auto;padding:0 16px 70px}
+
+/* ---------- portada con vidrio ---------- */
+.portada{position:relative;margin:0 -16px;overflow:hidden;aspect-ratio:1/1;max-height:82vh;background:#000;touch-action:manipulation}
+@media (min-width:601px){.portada{aspect-ratio:1024/560}}
+.portada img{width:100%;height:100%;object-fit:cover;animation:acerca 26s ease-in-out infinite alternate,parpadeo 8s infinite}
+@keyframes acerca{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2%)}}
+@keyframes parpadeo{0%,90%,100%{filter:contrast(1.1) saturate(.85) brightness(.95)}91%{filter:brightness(.25)}92%{filter:brightness(1.15) hue-rotate(-10deg)}93.5%{filter:brightness(.4)}95%{filter:contrast(1.1) saturate(.85) brightness(.95)}}
+.vidrio{position:absolute;inset:0;pointer-events:none}
+.vaho{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 55%,transparent 35%,rgba(190,205,215,.16) 70%,rgba(190,205,215,.28));mix-blend-mode:screen}
+.reflejo{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.07) 47%,transparent 52%);animation:reflejo 9s ease-in-out infinite}
+@keyframes reflejo{0%,100%{transform:translateX(-35%)}50%{transform:translateX(35%)}}
+.gotas i{position:absolute;top:-10%;width:2px;height:70px;border-radius:2px;background:linear-gradient(transparent,rgba(220,230,240,.45));animation:resbala linear infinite}
+@keyframes resbala{from{transform:translateY(0)}to{transform:translateY(150vh)}}
+.manos{position:absolute;inset:0;width:100%;height:100%}
+.manos .m{fill:rgba(225,235,240,.20);opacity:0;filter:url(#difuso)}
+.manos .m1{animation:mano 12s ease-in-out infinite}
+.manos .m2{animation:mano 12s ease-in-out 4s infinite}
+.manos .m3{animation:mano 12s ease-in-out 8s infinite}
+@keyframes mano{0%{opacity:0;transform:translateY(0)}6%{opacity:1}55%{opacity:.85;transform:translateY(60px)}80%,100%{opacity:0;transform:translateY(90px)}}
+.escrito{fill:none;stroke:rgba(235,240,245,.55);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:escribe 14s ease-in-out infinite;filter:url(#difuso)}
+@keyframes escribe{0%,8%{stroke-dashoffset:1;opacity:1}40%{stroke-dashoffset:0;opacity:1}75%{stroke-dashoffset:0;opacity:.9}95%,100%{stroke-dashoffset:0;opacity:0}}
+.grietas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.grietas path{fill:none;stroke:rgba(235,245,255,.85);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:raja .35s ease-out forwards;filter:drop-shadow(0 0 2px rgba(255,255,255,.6))}
+@keyframes raja{to{stroke-dashoffset:0}}
+.toca{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:13px "Special Elite",monospace;color:rgba(233,224,210,.55);letter-spacing:.15em;animation:respira 3s infinite}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,transparent 55%,var(--negro) 100%);pointer-events:none}
+
+/* ojos en la oscuridad */
+.ojos{position:absolute;display:flex;gap:var(--sep,14px);pointer-events:none;z-index:1}
+.ojos .o{width:var(--t,11px);height:calc(var(--t,11px)*.55);border-radius:50%;background:radial-gradient(circle,#ffdfc0 0 18%,#ff3b2a 30%,#7a0b06 70%,transparent 72%);
+  box-shadow:0 0 10px 3px rgba(255,40,30,.55);position:relative;animation:parpado 5s infinite;animation-delay:var(--d,0s)}
+.ojos .o i{position:absolute;left:50%;top:50%;width:30%;height:55%;margin:-27% 0 0 -15%;border-radius:50%;background:#000;transform:translate(var(--px,0),var(--py,0));transition:transform .25s}
+@keyframes parpado{0%,44%,48%,100%{transform:scaleY(1);opacity:.95}46%{transform:scaleY(.05)}70%{opacity:.25}78%{opacity:.95}}
+
+/* goteo */
+.goteo{position:relative;height:10px;margin:0 -16px;background:linear-gradient(var(--sangre),#5a060b);z-index:2}
+.goteo i{position:absolute;top:6px;width:var(--w,8px);height:var(--h,20px);background:var(--sangre);border-radius:0 0 50% 50%/0 0 70% 70%;transform-origin:top;animation:estira var(--t,5s) ease-in infinite;animation-delay:var(--d,0s)}
+.goteo i::after{content:"";position:absolute;left:50%;bottom:-6px;width:calc(var(--w,8px)*.8);height:calc(var(--w,8px)*1.1);margin-left:calc(var(--w,8px)*-.4);background:var(--sangre);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:cae var(--t,5s) ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes estira{0%{transform:scaleY(.3)}70%{transform:scaleY(1.25)}80%,100%{transform:scaleY(.5)}}
+@keyframes cae{0%,68%{transform:translateY(0);opacity:1}100%{transform:translateY(260px);opacity:0}}
+
+/* ---------- títulos ---------- */
+.intro{text-align:center;padding:30px 4px 6px;position:relative}
+.etiqueta{font-family:"Special Elite",monospace;color:var(--sangre2);letter-spacing:.2em;font-size:13px;text-transform:uppercase;animation:respira 2.5s infinite}
+.glitch{position:relative;display:inline-block;font:400 clamp(40px,13vw,70px)/1 "Rubik Wet Paint",Cinzel,serif;color:#efe6da;margin:14px 0 4px;letter-spacing:.02em;
+  text-shadow:0 0 22px rgba(179,18,27,.7),0 3px 0 #000}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;opacity:0}
+.glitch::before{color:#ff2030;animation:gl1 4.5s infinite steps(1)}
+.glitch::after{color:#38d0ff;animation:gl2 4.5s infinite steps(1)}
+@keyframes gl1{0%,86%,100%{opacity:0;transform:none;clip-path:none}87%{opacity:.8;transform:translate(-4px,1px);clip-path:inset(10% 0 55% 0)}89%{opacity:.8;transform:translate(3px,-2px);clip-path:inset(60% 0 8% 0)}91%{opacity:0}}
+@keyframes gl2{0%,86%,100%{opacity:0;transform:none;clip-path:none}87%{opacity:.6;transform:translate(4px,-1px);clip-path:inset(40% 0 30% 0)}90%{opacity:.6;transform:translate(-3px,2px);clip-path:inset(5% 0 75% 0)}91%{opacity:0}}
+.sub-titulo{font:clamp(19px,5.4vw,24px)/1.25 Cinzel,serif;font-weight:900;margin:12px 0 14px;color:#fff}
+.sub-titulo em{font-style:normal;color:var(--sangre2);display:inline-block;animation:tiembla .25s infinite}
+@keyframes tiembla{25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,1px)}75%{transform:translate(1px,1px)}}
 .intro p{color:var(--gris);max-width:30em;margin:0 auto}
 .intro strong{color:var(--hueso)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 4px}
 .chip{font-size:13px;border:1px solid var(--borde);background:rgba(179,18,27,.08);padding:5px 11px;border-radius:999px;color:var(--hueso)}
 
+/* rayas de días */
+.rayas{display:flex;justify-content:center;align-items:center;gap:12px;margin:26px 0 0;color:#6e625b;font:13px "Special Elite",monospace;letter-spacing:.15em}
+.rayas svg{height:34px;width:auto;overflow:visible}
+.rayas path{fill:none;stroke:#b8aa9c;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.visto .rayas path,.rayas.visto path{animation:raja .25s ease-out forwards}
+
 /* aviso navegador interno */
 .aviso-app{display:none;margin:18px 0 6px;border:2px solid var(--sangre2);background:#2a0a0d;border-radius:14px;padding:16px;animation:latido 1.6s ease-in-out infinite}
 .aviso-app.ver{display:block}
-.aviso-app b{color:#fff}
-@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(224,32,43,.5)}50%{box-shadow:0 0 0 8px rgba(224,32,43,0)}}
+@keyframes latido{0%,100%{box-shadow:0 0 0 0 rgba(224,32,43,.5)}50%{box-shadow:0 0 0 9px rgba(224,32,43,0)}}
 
-/* regla de oro */
-.regla{margin:22px 0 8px;border-left:4px solid var(--sangre);background:linear-gradient(90deg,rgba(179,18,27,.16),transparent);padding:14px 16px;border-radius:0 10px 10px 0}
-.regla h2{font-family:"Special Elite",monospace;font-size:16px;color:#fff;letter-spacing:.06em;margin-bottom:6px}
+/* nota pegada */
+.regla{position:relative;margin:26px 4px 8px;background:#d9cdb5;color:#2a1d17;padding:18px 18px 16px;border-radius:2px;transform:rotate(-1.2deg);
+  box-shadow:0 12px 26px rgba(0,0,0,.7);font-family:"Special Elite",monospace;font-size:15.5px;
+  background-image:linear-gradient(transparent 0 26px,rgba(90,60,40,.18) 26px 27px);background-size:100% 27px}
+.regla::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:24px;margin-left:-45px;background:rgba(230,220,190,.55);transform:rotate(3deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.regla::after{content:"";position:absolute;right:14px;bottom:10px;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,rgba(130,10,15,.55),rgba(130,10,15,.25) 55%,transparent 70%);filter:blur(1px)}
+.regla h2{font-size:17px;color:#7a0b10;letter-spacing:.08em;margin-bottom:6px}
 .regla ul{list-style:none}
-.regla li{padding-left:1.4em;position:relative;margin:4px 0;color:#d9cfc2}
-.regla li::before{content:"✝";position:absolute;left:0;color:var(--sangre2)}
+.regla li{padding-left:1.3em;position:relative;margin:5px 0}
+.regla li::before{content:"✗";position:absolute;left:0;color:#8a0d14}
+.regla b{color:#000}
 
 /* pasos */
-.paso{position:relative;margin:26px 0 0;background:linear-gradient(180deg,var(--tarjeta),#0d0809);border:1px solid var(--borde);border-radius:18px;padding:20px 18px 18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6)}
-.paso::before{content:attr(data-n);position:absolute;right:-6px;top:-30px;font:900 120px/1 Cinzel,serif;color:rgba(179,18,27,.13);pointer-events:none}
+.paso{position:relative;margin:30px 0 0;background:linear-gradient(180deg,var(--tarjeta),#0b0607);border:1px solid var(--borde);border-radius:18px;padding:20px 18px 18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.7);
+  opacity:0;transform:translateY(26px)}
+.paso.visto{animation:aparece .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes aparece{0%{opacity:0;transform:translateY(26px);filter:blur(6px)}40%{opacity:.6;filter:blur(1px)}45%{opacity:.2}55%{opacity:.9}100%{opacity:1;transform:none;filter:none}}
+.paso::before{content:attr(data-n);position:absolute;right:-4px;top:-34px;font:400 130px/1 "Rubik Wet Paint",Cinzel,serif;color:rgba(179,18,27,.14);pointer-events:none}
+.paso::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(160deg,transparent 0 62%,rgba(255,255,255,.035) 62.3%,transparent 62.8%),
+  linear-gradient(20deg,transparent 0 78%,rgba(255,255,255,.03) 78.2%,transparent 78.6%)}
 .paso.hecho{border-color:#1f5a33}
 .paso.hecho .estado{display:inline-flex}
-.paso-cab{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.num{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:900 20px Cinzel,serif;background:radial-gradient(circle at 35% 30%,var(--sangre2),#5c0609);color:#fff;box-shadow:0 0 16px rgba(224,32,43,.45)}
+.paso-cab{display:flex;align-items:center;gap:12px;margin-bottom:10px;position:relative;z-index:1}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:900 20px Cinzel,serif;background:radial-gradient(circle at 35% 30%,var(--sangre2),#4c0408);color:#fff;box-shadow:0 0 16px rgba(224,32,43,.5)}
 .paso.hecho .num{background:radial-gradient(circle at 35% 30%,#4fd27d,#145c2c);box-shadow:0 0 14px rgba(63,191,106,.4)}
 .paso h3{font-family:Cinzel,serif;font-size:21px;line-height:1.2}
 .estado{display:none;align-items:center;gap:6px;font-size:13px;color:var(--verde);margin-left:auto;white-space:nowrap}
-.paso p{color:#d6ccbf;margin:8px 0}
-.paso ol{margin:10px 0 4px 1.25em;color:#d6ccbf}
-.paso ol li{margin:5px 0;padding-left:2px}
-.paso b{color:#fff}
-.boton{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;margin:16px 0 8px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;
+.paso p{color:#d6ccbf;margin:8px 0;position:relative}
+.paso ol{margin:10px 0 4px 1.25em;color:#d6ccbf;position:relative}
+.paso ol li{margin:6px 0;padding-left:2px}
+.boton{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin:16px 0 8px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;overflow:hidden;
   font:800 19px Inter,sans-serif;letter-spacing:.02em;color:#fff;text-decoration:none;text-transform:uppercase;
-  background:linear-gradient(180deg,#d4202a,#8a0d14);box-shadow:0 6px 0 #4a0508,0 12px 26px rgba(179,18,27,.45);transition:transform .08s}
-.boton:active{transform:translateY(4px);box-shadow:0 2px 0 #4a0508,0 6px 14px rgba(179,18,27,.4)}
+  background:linear-gradient(180deg,#d4202a,#7d0b12);box-shadow:0 6px 0 #420407,0 12px 26px rgba(179,18,27,.45);transition:transform .08s}
+.boton::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.25),transparent);animation:brillo 3.5s ease-in-out infinite}
+@keyframes brillo{0%,60%{left:-60%}100%{left:130%}}
+.boton:active{transform:translateY(4px);box-shadow:0 2px 0 #420407,0 6px 14px rgba(179,18,27,.4)}
 .boton svg{width:24px;height:24px;flex:none}
-.copiar{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:12px;border:1px dashed #5a2a2c;background:transparent;color:var(--gris);font:600 14px Inter,sans-serif;cursor:pointer}
+.copiar{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:11px;border-radius:12px;border:1px dashed #5a2a2c;background:transparent;color:var(--gris);font:600 14px Inter,sans-serif;cursor:pointer}
 .copiar.ok{color:var(--verde);border-color:#1f5a33}
-.ojo{margin-top:12px;font-size:15px;border-radius:12px;padding:11px 13px;background:rgba(0,0,0,.35);border:1px solid #2b1a1b;color:#cfc4b6}
+.ojo{position:relative;margin-top:12px;font-size:15px;border-radius:12px;padding:11px 13px;background:rgba(0,0,0,.35);border:1px solid #2b1a1b;color:#cfc4b6}
 .ojo.rojo{border-color:#6a1a1e;background:rgba(120,10,16,.18)}
 .ojo.verde{border-color:#1f5a33;background:rgba(30,90,50,.15)}
-.reloj{font-family:"Special Elite",monospace;color:var(--sangre2)}
-.marcar{display:block;margin:12px auto 0;background:none;border:0;color:var(--gris);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
+.marcar{position:relative;display:block;margin:12px auto 0;background:none;border:0;color:var(--gris);font:600 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
 
-/* galería */
-.galeria{margin:40px -16px 0;padding:0 16px}
-.galeria h2,.ayuda h2{font-family:Cinzel,serif;font-size:24px;text-align:center;margin-bottom:6px}
-.galeria .sub{text-align:center;color:var(--gris);font-family:"Special Elite",monospace;font-size:14px;margin-bottom:14px}
-.carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
-.carrusel figure{flex:0 0 86%;scroll-snap-align:center;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--borde)}
-.carrusel img{width:100%;aspect-ratio:900/495;object-fit:cover}
-.carrusel figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-family:"Special Elite",monospace;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.9))}
+/* paso 3: pestaña nueva obligatoria */
+#p3{border-color:#7a1a1f;box-shadow:0 0 0 0 rgba(224,32,43,.4),0 10px 30px rgba(0,0,0,.7)}
+#p3.visto{animation:aparece .8s cubic-bezier(.2,.7,.2,1) forwards,corazon 1.3s ease-in-out .8s infinite}
+@keyframes corazon{0%,40%,100%{box-shadow:0 0 0 0 rgba(224,32,43,0),0 10px 30px rgba(0,0,0,.7)}10%{box-shadow:0 0 0 3px rgba(224,32,43,.5),0 10px 30px rgba(0,0,0,.7)}25%{box-shadow:0 0 0 6px rgba(224,32,43,.25),0 10px 30px rgba(0,0,0,.7)}}
+.obligatorio{position:relative;margin:14px 0 4px;border:2px dashed var(--sangre2);border-radius:14px;padding:13px 14px;background:rgba(120,10,16,.22)}
+.obligatorio h4{font:400 18px "Special Elite",monospace;color:#ff5a5f;letter-spacing:.06em;margin-bottom:6px}
+.obligatorio p{margin:4px 0;font-size:15.5px}
+.demo{display:flex;align-items:center;gap:14px;margin:12px 0 4px}
+.demo-tel{position:relative;flex:none;width:118px;height:96px;border-radius:12px;background:#1d1213;border:1px solid #4a2023;overflow:hidden}
+.demo-btn{position:absolute;left:10px;right:10px;top:12px;height:24px;border-radius:6px;background:linear-gradient(180deg,#d4202a,#7d0b12);font:800 9px Inter;color:#fff;display:grid;place-items:center}
+.demo-menu{position:absolute;left:14px;right:6px;top:40px;background:#f1ece6;border-radius:6px;padding:3px 0;font:600 8.5px Inter;color:#333;opacity:0;transform:scale(.8);transform-origin:top left;animation:menu 4s infinite}
+.demo-menu div{padding:3px 6px}
+.demo-menu .sel{background:#ffd5d6;color:#a00;animation:selec 4s infinite}
+@keyframes menu{0%,30%{opacity:0;transform:scale(.8)}40%,88%{opacity:1;transform:scale(1)}95%,100%{opacity:0}}
+@keyframes selec{0%,60%{background:transparent}66%,88%{background:#ffb3b5}}
+.dedo{position:absolute;left:46px;top:58px;font-size:26px;animation:dedo 4s infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+@keyframes dedo{0%{transform:translate(18px,28px)}15%,35%{transform:translate(0,-26px)}20%,33%{transform:translate(0,-24px) scale(.92)}55%{transform:translate(0,-26px)}65%,88%{transform:translate(2px,6px) scale(.92)}100%{transform:translate(18px,28px)}}
+.dedo::before{content:"";position:absolute;left:4px;top:-2px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,90,95,.9);opacity:0;animation:pulsar 4s infinite}
+@keyframes pulsar{0%,15%{opacity:0;transform:scale(.4)}25%,33%{opacity:1;transform:scale(1.6)}40%,100%{opacity:0}}
+.demo ol{margin:0 0 0 1.1em;font-size:15px}
+.boton.largo{background:linear-gradient(180deg,#d4202a,#6d0910);-webkit-touch-callout:default}
+.boton .bajo{display:block;font:600 12px Inter;text-transform:none;opacity:.9;margin-top:2px;letter-spacing:0}
+.boton .col{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.boton.sacude{animation:sacude .5s 2}
+@keyframes sacude{20%{transform:translateX(-6px) rotate(-1deg)}40%{transform:translateX(6px) rotate(1deg)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ventana emergente */
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.82)}
+.modal[hidden]{display:none}
+.modal-caja{position:relative;max-width:440px;width:100%;max-height:92vh;overflow:auto;background:#140b0c;border:2px solid var(--sangre2);border-radius:18px;padding:20px 18px 16px;animation:entra .45s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes entra{0%{transform:scale(.7) rotate(-2deg);opacity:0;filter:blur(4px)}60%{transform:scale(1.03)}100%{transform:none;opacity:1;filter:none}}
+.modal-caja h3{font:400 22px/1.2 "Rubik Wet Paint",Cinzel,serif;color:#ff4a50;margin-bottom:8px}
+.modal-caja p{margin:6px 0;color:#d6ccbf;font-size:15.5px}
+.modal-caja .copiado{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(30,90,50,.18);border:1px solid #1f5a33;font-size:14.5px;color:#cfe8d6}
+.modal-caja .copiado.no{background:rgba(0,0,0,.4);border-color:#4a2023;color:#cfc4b6}
+.modal-caja input{width:100%;margin-top:6px;padding:8px;border-radius:8px;border:1px solid #4a2023;background:#000;color:#fff;font:13px monospace}
+.cerrar-x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--gris);font-size:26px;cursor:pointer}
+
+/* galería: fotos del ático */
+.galeria{margin:48px -16px 0;padding:0 16px}
+.galeria h2,.ayuda h2{font:400 30px/1.1 "Rubik Wet Paint",Cinzel,serif;text-align:center;margin-bottom:6px;color:#efe6da}
+.galeria .sub{text-align:center;color:var(--gris);font-family:"Special Elite",monospace;font-size:14px;margin-bottom:10px}
+.carrusel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 6px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel figure{flex:0 0 80%;scroll-snap-align:center;position:relative;background:#e6dccb;padding:9px 9px 38px;box-shadow:0 10px 24px rgba(0,0,0,.75);transform:rotate(var(--r,-2deg));transition:transform .4s}
+.carrusel figure:nth-child(2){--r:2.2deg}.carrusel figure:nth-child(3){--r:-1deg}.carrusel figure:nth-child(4){--r:2.8deg}.carrusel figure:nth-child(5){--r:-2.6deg}
+.carrusel figure:active{transform:rotate(0) scale(1.02)}
+.carrusel figure::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(220,210,180,.6);transform:rotate(-4deg);z-index:2}
+.foto{position:relative;overflow:hidden;background:#000}
+.foto img{width:100%;height:auto;aspect-ratio:900/495;object-fit:cover;filter:sepia(.45) contrast(1.15) brightness(.85);animation:foto 6s infinite;animation-delay:var(--fd,0s)}
+@keyframes foto{0%,92%,100%{transform:none;filter:sepia(.45) contrast(1.15) brightness(.85)}93%{transform:translateX(-5px) skewX(4deg);filter:sepia(0) invert(1) contrast(2)}94%{transform:translateX(4px);filter:sepia(.45) brightness(.4)}95%{transform:none}}
+.foto::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 45%,rgba(40,20,10,.6))}
+.carrusel figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:19px "Special Elite",monospace;color:#2a1d17;transform:rotate(-1deg)}
+.desliza{text-align:center;font:13px "Special Elite",monospace;color:#6e625b;letter-spacing:.15em}
 
 /* ayuda */
-.ayuda{margin-top:40px}
+.ayuda{margin-top:44px}
 details{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;margin:10px 0;overflow:hidden}
 summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:flex-start}
 summary::-webkit-details-marker{display:none}
 summary::before{content:"+";color:var(--sangre2);font:900 20px/1 Cinzel,serif;flex:none;margin-top:1px}
 details[open] summary::before{content:"–"}
+details[open]{border-color:#6a1a1e}
 details div{padding:0 16px 14px 40px;color:#d0c6b9;font-size:15.5px}
 details div p{margin:6px 0}
 
-.final{text-align:center;margin-top:44px;color:var(--gris);font-size:14px}
-.final img{width:92px;height:92px;border-radius:20px;margin:0 auto 12px;box-shadow:0 0 30px rgba(179,18,27,.35)}
-.final .grande{font-family:Cinzel,serif;color:var(--hueso);font-size:20px;margin-bottom:4px}
+.final{text-align:center;margin-top:50px;color:var(--gris);font-size:14px;position:relative}
+.final .ic{position:relative;width:100px;height:100px;margin:0 auto 14px}
+.final .ic img{width:100%;height:100%;border-radius:22px;box-shadow:0 0 34px rgba(179,18,27,.45)}
+.final .grande{font:400 26px "Rubik Wet Paint",Cinzel,serif;color:var(--hueso);margin-bottom:4px}
 .final a{color:var(--gris)}
 .mayores{display:inline-block;margin-top:10px;border:1px solid var(--sangre);color:var(--sangre2);border-radius:6px;padding:2px 8px;font-weight:800;font-size:13px}
+.ultimo{margin-top:26px;font:15px "Special Elite",monospace;color:#5d534d;letter-spacing:.1em}
+.ultimo span{color:var(--sangre2)}
 
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.paso{opacity:1;transform:none}.rayas path{stroke-dashoffset:0}.manos .m,.escrito{opacity:.6;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<div class="niebla"></div><div class="vineta"></div>
+
+<!-- intro -->
+<div class="intro-negro" id="introNegro" aria-hidden="true">
+  <p id="introTexto"><span class="cursor"></span></p>
+  <small>TOCA PARA ENTRAR</small>
+</div>
+
+<div class="niebla"></div><div class="vineta"></div><div class="apagon" id="apagon"></div>
+
+<!-- sombra del hombre -->
+<div class="sombra" id="sombra" aria-hidden="true">
+  <svg viewBox="0 0 190 420"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".95"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient></defs>
+    <path fill="url(#gs)" d="M95 18c19 0 31 14 31 33 0 17-9 30-20 35l2 10c26 4 46 14 54 30 9 18 12 52 13 86l1 52c0 9-12 11-14 2l-8-60c-2 40-3 85-6 128l-4 86H120l-8-118h-4l-7 118H74l-5-86c-3-44-4-88-6-128l-8 60c-2 9-14 7-14-2l1-52c1-34 4-68 13-86 8-16 28-26 54-30l2-10c-11-5-20-18-20-35 0-19 13-33 31-33z"/>
+  </svg>
+</div>
+
 <main>
 
-  <header class="portada"><picture><source media="(max-width:600px)" srcset="probar/icono.jpg"><img src="probar/portada.jpg" alt="Behind the Glass — juego de terror" width="1024" height="500"></picture></header>
-  <div class="goteo" aria-hidden="true"></div>
+  <header class="portada" id="portada">
+    <picture><source media="(max-width:600px)" srcset="probar/icono.jpg"><img src="probar/portada.jpg" alt="Behind the Glass — juego de terror" width="1024" height="500"></picture>
+    <div class="ojos" style="left:7%;top:44%;--t:9px;--sep:10px;--d:1.3s"><span class="o"><i></i></span><span class="o"><i></i></span></div>
+    <div class="ojos" style="right:6%;top:68%;--t:7px;--sep:8px;--d:3.1s"><span class="o"><i></i></span><span class="o"><i></i></span></div>
+    <div class="vidrio">
+      <div class="vaho"></div>
+      <div class="gotas" id="gotas"></div>
+      <svg class="manos" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <filter id="difuso"><feGaussianBlur stdDeviation="1.6"/></filter>
+          <g id="mano"><ellipse cx="0" cy="18" rx="17" ry="20"/><rect x="-17" y="-26" width="7" height="30" rx="3.5" transform="rotate(-12 -13 0)"/><rect x="-8" y="-34" width="7" height="36" rx="3.5"/><rect x="1" y="-33" width="7" height="35" rx="3.5"/><rect x="10" y="-26" width="6.5" height="30" rx="3.2" transform="rotate(10 13 0)"/><rect x="14" y="2" width="7" height="22" rx="3.5" transform="rotate(48 17 12)"/></g>
+        </defs>
+        <use href="#mano" class="m m1" x="70" y="250" transform="rotate(-8 70 250)"/>
+        <use href="#mano" class="m m2" x="320" y="200" transform="rotate(12 320 200)"/>
+        <use href="#mano" class="m m3" x="250" y="300"/>
+        <!-- "SÁCAME" escrito con el dedo en el vaho -->
+        <path class="escrito" pathLength="1" d="M128 92c-10-8-26-5-26 6 0 13 26 9 26 23 0 12-18 13-27 4 M140 128l11-38 11 38 M144 115h14 M150 80l6-6 M192 94c-6-6-22-5-22 15s16 22 22 15 M200 128l11-38 11 38 M204 115h14 M232 128V90l11 22 11-22v38 M286 90h-20v38h20 M266 108h16"/>
+      </svg>
+      <div class="reflejo"></div>
+      <svg class="grietas" id="grietas" aria-hidden="true"></svg>
+    </div>
+    <div class="toca" id="tocaVidrio">toca el vidrio</div>
+  </header>
+  <div class="goteo" id="goteo" aria-hidden="true"></div>
 
   <section class="intro">
     <div class="etiqueta">Prueba cerrada · Solo por invitación</div>
-    <h1>Entra antes que nadie.<br>Si te atreves.</h1>
+    <div class="glitch" data-t="BEHIND THE GLASS">BEHIND THE GLASS</div>
+    <div class="sub-titulo">Entra antes que nadie.<br><em>Si te atreves.</em></div>
     <p>Fuiste invitado a probar <strong>Behind the Glass</strong>, un juego de terror para Android. Para ti es <strong>GRATIS</strong>. Sigue los <strong>3 botones en orden</strong>: toma unos 10 minutos.</p>
     <div class="chips"><span class="chip">📱 Android</span><span class="chip">💾 2 GB libres</span><span class="chip">📶 Mejor con Wi-Fi</span><span class="chip">🔞 Mayores de 18</span></div>
+    <div class="rayas" data-ver><svg viewBox="0 0 130 34"><path pathLength="1" d="M6 3v28"/><path pathLength="1" d="M16 2v29"/><path pathLength="1" d="M26 4v27"/><path pathLength="1" d="M36 3v28"/><path pathLength="1" d="M1 26 41 6"/><path pathLength="1" d="M60 3v28"/><path pathLength="1" d="M70 4v27"/><path pathLength="1" d="M80 2v29"/></svg><span>días sin salir</span></div>
   </section>
 
   <div class="aviso-app" id="avisoApp" role="alert">
@@ -149,13 +321,13 @@ details div p{margin:6px 0}
     <h2>ANTES DE EMPEZAR</h2>
     <ul>
       <li>Usa el <b>mismo Gmail</b> que tienes en el Play Store de tu celular.</li>
-      <li>Los botones abren todo en <b>Chrome</b>. Si alguna vez se abre el <b>Play Store</b> y se queda en <b>negro</b>, ciérralo con la <b>X</b> y vuelve a esta página.</li>
+      <li>Hazlo todo en <b>Chrome</b>. Si alguna vez se abre el <b>Play Store</b> y se queda en <b>negro</b>, ciérralo con la <b>X</b> y vuelve a esta página.</li>
       <li>Si te sales, vuelve a abrir este mismo enlace: la página recuerda los pasos que ya hiciste.</li>
     </ul>
   </section>
 
   <!-- PASO 1 -->
-  <section class="paso" id="p1" data-n="1">
+  <section class="paso" id="p1" data-n="1" data-ver>
     <div class="paso-cab"><div class="num">1</div><h3>Únete al grupo</h3><span class="estado">✔ Hecho</span></div>
     <p>Así Google sabe que eres de los verificadores.</p>
     <a class="boton" data-paso="1" data-url="https://groups.google.com/g/behind-the-glass-verificadores" href="https://groups.google.com/g/behind-the-glass-verificadores">
@@ -173,9 +345,9 @@ details div p{margin:6px 0}
   </section>
 
   <!-- PASO 2 -->
-  <section class="paso" id="p2" data-n="2">
+  <section class="paso" id="p2" data-n="2" data-ver>
     <div class="paso-cab"><div class="num">2</div><h3>Hazte verificador</h3><span class="estado">✔ Hecho</span></div>
-    <p>Espera unos <b>5 minutos</b> después del paso 1: Google tarda un poco en reconocerte. <span class="reloj" id="reloj"></span></p>
+    <p>Ahora dile a Google que vas a probar el juego.</p>
     <a class="boton" data-paso="2" data-url="https://play.google.com/apps/testing/com.diegozgamer.time" href="https://play.google.com/apps/testing/com.diegozgamer.time">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5Zm-1.5 15.5-4-4 1.4-1.4 2.6 2.6 6.1-6.1 1.4 1.4Z"/></svg>
       Ser verificador
@@ -185,19 +357,38 @@ details div p{margin:6px 0}
       <li>Debe salir un mensaje de que <b>ya eres verificador</b>.</li>
       <li><b>NO pulses</b> “Descargar en Google Play” de esa página. Vuelve aquí y ve al paso 3.</li>
     </ol>
-    <div class="ojo rojo">😱 <b>¿Sale “página no existe” o “no encontrada”?</b> Espera 5 minutos más y vuelve a pulsar el botón. Si sigue igual, revisa que el Gmail de arriba a la derecha sea el mismo con el que te uniste al grupo.</div>
+    <div class="ojo rojo">😱 <b>¿Sale “página no existe” o “no encontrada”?</b> A veces Google tarda un poquito en reconocerte después del paso 1. Espera un momento y vuelve a pulsar el botón. Si sigue igual, revisa que el Gmail de arriba a la derecha sea el mismo con el que te uniste al grupo.</div>
     <button class="copiar" data-copiar="https://play.google.com/apps/testing/com.diegozgamer.time">📋 ¿El botón no funciona? Copia el enlace y pégalo en Chrome</button>
     <button class="marcar" data-marcar="2">Ya lo hice, marcar como hecho</button>
   </section>
 
   <!-- PASO 3 -->
-  <section class="paso" id="p3" data-n="3">
+  <section class="paso" id="p3" data-n="3" data-ver>
     <div class="paso-cab"><div class="num">3</div><h3>Descarga el juego</h3><span class="estado">✔ Hecho</span></div>
     <p>Verás un precio, pero <b>a ti no te cobran nada</b>: como verificador pagas con una tarjeta de prueba.</p>
-    <a class="boton" data-paso="3" data-url="https://play.google.com/store/apps/details?id=com.diegozgamer.time" href="https://play.google.com/store/apps/details?id=com.diegozgamer.time">
+
+    <div class="obligatorio">
+      <h4>⚠ OBLIGATORIO: EN UNA PESTAÑA NUEVA</h4>
+      <p>Si lo tocas normal, se abre la app del Play Store y <b>no encuentra el juego</b>. Por eso este botón <b>solo funciona así</b>:</p>
+      <div class="demo">
+        <div class="demo-tel" aria-hidden="true">
+          <div class="demo-btn">DESCARGAR</div>
+          <div class="demo-menu"><div>Copiar dirección</div><div class="sel">Abrir en pestaña nueva</div><div>Descargar enlace</div></div>
+          <span class="dedo">👆</span>
+        </div>
+        <ol>
+          <li><b>Mantén el dedo</b> sobre el botón rojo (2 segundos).</li>
+          <li>Elige <b>“Abrir en pestaña nueva”</b>.</li>
+          <li>Abajo sale <b>“Ir a pestaña”</b> o toca el <b>cuadrito con número</b> de arriba.</li>
+        </ol>
+      </div>
+    </div>
+
+    <a class="boton largo" id="btnDescargar" data-paso="3" target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.diegozgamer.time">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 20h14v-2H5Zm7-3 5-5-1.4-1.4-2.6 2.6V3h-2v10.2l-2.6-2.6L7 12Z"/></svg>
-      Descargar el juego
+      <span class="col">Descargar el juego<span class="bajo">Mantén pulsado → Abrir en pestaña nueva</span></span>
     </a>
+    <p style="font-size:14.5px;color:var(--gris)">En la pestaña nueva:</p>
     <ol>
       <li>Pulsa el botón verde (<b>Comprar / Instalar</b>). Si te pide la <b>huella</b> o la clave, ponla.</li>
       <li>Si te deja elegir cómo pagar, elige <b>“Tarjeta de prueba, siempre se aprueba”</b> y confirma.</li>
@@ -206,42 +397,47 @@ details div p{margin:6px 0}
       <li>Si a los 15 minutos no aparece, pulsa <b>“Instalar en más dispositivos”</b> → elige tu celular → <b>Instalar</b>.</li>
     </ol>
     <div class="ojo rojo">💳 <b>MUY IMPORTANTE:</b> si solo te aparece tu tarjeta real, Nequi, PSE o un cobro de verdad, <b>NO compres</b> y avísale a quien te envió este enlace.</div>
-    <button class="copiar" data-copiar="https://play.google.com/store/apps/details?id=com.diegozgamer.time">📋 ¿El botón no funciona? Copia el enlace y pégalo en Chrome</button>
+    <button class="copiar" data-copiar="https://play.google.com/store/apps/details?id=com.diegozgamer.time">📋 ¿No te sale “Abrir en pestaña nueva”? Copia el enlace y pégalo en una pestaña nueva de Chrome</button>
     <button class="marcar" data-marcar="3">Ya lo tengo instalado, marcar como hecho</button>
   </section>
 
   <!-- PASO FINAL -->
-  <section class="paso" id="p4" data-n="✝">
+  <section class="paso" id="p4" data-n="✝" data-ver>
     <div class="paso-cab"><div class="num">✝</div><h3>Juega… y no lo borres</h3></div>
     <ol>
       <li>Abre <b>Behind the Glass</b> desde tu celular y juega un rato. Sube el volumen y apaga la luz.</li>
       <li><b>Déjalo instalado al menos 14 días</b> y ábrelo de vez en cuando. Si lo desinstalas antes, no cuenta.</li>
       <li>Si algo falla, avísale a quien te envió este enlace (mejor con una captura de pantalla).</li>
     </ol>
+    <div class="rayas" style="margin-top:14px"><svg viewBox="0 0 150 34"><path pathLength="1" d="M6 3v28"/><path pathLength="1" d="M16 2v29"/><path pathLength="1" d="M26 4v27"/><path pathLength="1" d="M36 3v28"/><path pathLength="1" d="M1 26 41 6"/><path pathLength="1" d="M56 3v28"/><path pathLength="1" d="M66 4v27"/><path pathLength="1" d="M76 2v29"/><path pathLength="1" d="M86 3v28"/><path pathLength="1" d="M51 26 91 6"/><path pathLength="1" d="M106 3v28"/><path pathLength="1" d="M116 2v29"/><path pathLength="1" d="M126 4v27"/><path pathLength="1" d="M136 3v28"/></svg><span>14 días</span></div>
     <div class="ojo verde">🙏 Con tu ayuda el juego podrá salir para todo el mundo en Google Play. ¡Gracias!</div>
   </section>
 
   <!-- GALERÍA -->
   <section class="galeria">
-    <h2>Lo que te espera</h2>
+    <h2>Fotos del ático</h2>
     <div class="sub">Un niño. Una casa. Un hombre que no lo deja salir.</div>
     <div class="carrusel">
-      <figure><img src="probar/casa.jpg" alt="La casa en mitad del bosque" loading="lazy" width="900" height="495"><figcaption>La casa no tiene vecinos.</figcaption></figure>
-      <figure><img src="probar/atico.jpg" alt="El ático" loading="lazy" width="900" height="495"><figcaption>¿Dónde estoy?</figcaption></figure>
-      <figure><img src="probar/miedo.jpg" alt="El niño escondido" loading="lazy" width="900" height="495"><figcaption>No hagas ruido.</figcaption></figure>
-      <figure><img src="probar/escalera.jpg" alt="La escalera" loading="lazy" width="900" height="495"><figcaption>Él siempre está arriba.</figcaption></figure>
-      <figure><img src="probar/bosque.jpg" alt="El bosque nevado" loading="lazy" width="900" height="495"><figcaption>Fuera, el bosque tampoco perdona.</figcaption></figure>
+      <figure><div class="foto"><img src="probar/casa.jpg" alt="La casa en mitad del bosque" loading="lazy" width="900" height="495"></div><figcaption>La casa no tiene vecinos.</figcaption></figure>
+      <figure><div class="foto"><img src="probar/atico.jpg" alt="El ático" loading="lazy" width="900" height="495" style="--fd:1.5s"></div><figcaption>¿Dónde estoy?</figcaption></figure>
+      <figure><div class="foto"><img src="probar/miedo.jpg" alt="El niño escondido" loading="lazy" width="900" height="495" style="--fd:3s"></div><figcaption>No hagas ruido.</figcaption></figure>
+      <figure><div class="foto"><img src="probar/escalera.jpg" alt="La escalera" loading="lazy" width="900" height="495" style="--fd:4.5s"></div><figcaption>Él siempre está arriba.</figcaption></figure>
+      <figure><div class="foto"><img src="probar/bosque.jpg" alt="El bosque nevado" loading="lazy" width="900" height="495" style="--fd:2.2s"></div><figcaption>Fuera, el bosque tampoco perdona.</figcaption></figure>
     </div>
+    <div class="desliza">← desliza →</div>
   </section>
 
   <!-- AYUDA -->
   <section class="ayuda">
     <h2>¿Algo salió mal?</h2>
+    <details><summary>Toqué “Descargar el juego” y no se abrió nada</summary><div>
+      <p>Es a propósito: ese botón <b>no se toca normal</b>. <b>Mantén el dedo encima</b> unos 2 segundos y elige <b>“Abrir en pestaña nueva”</b>.</p>
+      <p>Si no te sale ese menú, pulsa “Copiar el enlace”, abre una <b>pestaña nueva</b> en Chrome (cuadrito con número → <b>+</b>), mantén el dedo en la barra de arriba y elige <b>Pegar</b>.</p></div></details>
     <details><summary>Se abre el Play Store y se queda en negro / cargando</summary><div>
       <p>Es un fallo de Google, no del juego. Cierra esa ventana con la <b>X</b> y vuelve a esta página en Chrome. Si la compra ya se hizo, la página del juego dirá “Instalar en más dispositivos”.</p>
       <p>Si pasa siempre: <b>Ajustes → Aplicaciones → Google Play Store → Almacenamiento → Borrar caché</b>, reinicia el celular y prueba otra vez.</p></div></details>
     <details><summary>En el paso 2 sale “página no existe” o “no encontrada”</summary><div>
-      <p>1) Espera 5–10 minutos después de unirte al grupo y vuelve a intentarlo.</p>
+      <p>1) Google a veces tarda un poco en reconocerte después de unirte al grupo. Espera un momento y vuelve a intentarlo.</p>
       <p>2) Mira el círculo de arriba a la derecha en Chrome: tiene que ser el <b>mismo Gmail</b> con el que te uniste al grupo y que usas en el Play Store. Si tienes varias cuentas, cambia a la correcta.</p>
       <p>3) Vuelve al paso 1 y comprueba que diga “Abandonar grupo” (eso significa que estás dentro).</p></div></details>
     <details><summary>Los botones me abren todo dentro de WhatsApp</summary><div>
@@ -258,55 +454,120 @@ details div p{margin:6px 0}
   </section>
 
   <footer class="final">
-    <img src="probar/icono.jpg" alt="Icono de Behind the Glass" width="92" height="92" loading="lazy">
+    <div class="ic"><img src="probar/icono.jpg" alt="Icono de Behind the Glass" width="100" height="100" loading="lazy"></div>
     <div class="grande">BEHIND THE GLASS</div>
     <div>Un juego de <b>DiegoZ Gamer</b></div>
     <div class="mayores">+18</div>
     <p style="margin-top:14px"><a href="index.html">Política de privacidad</a> · <a href="cluf.html">Condiciones de uso</a></p>
+    <div class="ultimo">él sabe que estás leyendo esto<span>.</span></div>
   </footer>
 </main>
+
+<!-- ventana: pestaña nueva obligatoria -->
+<div class="modal" id="modal3" hidden role="dialog" aria-modal="true" aria-labelledby="m3t">
+  <div class="modal-caja">
+    <button class="cerrar-x" data-cerrar aria-label="Cerrar">×</button>
+    <h3 id="m3t">¡Así no!</h3>
+    <p>Si se abre directo, el Play Store <b>no encuentra el juego</b>. Hay que abrirlo en una <b>pestaña nueva</b>:</p>
+    <div class="demo">
+      <div class="demo-tel" aria-hidden="true">
+        <div class="demo-btn">DESCARGAR</div>
+        <div class="demo-menu"><div>Copiar dirección</div><div class="sel">Abrir en pestaña nueva</div><div>Descargar enlace</div></div>
+        <span class="dedo">👆</span>
+      </div>
+      <ol>
+        <li>Cierra este aviso.</li>
+        <li><b>Mantén el dedo</b> sobre el botón rojo.</li>
+        <li>Elige <b>“Abrir en pestaña nueva”</b>.</li>
+      </ol>
+    </div>
+    <div class="copiado" id="m3copia"></div>
+    <a class="boton" href="#" data-cerrar style="min-height:54px;font-size:17px">Entendido</a>
+  </div>
+</div>
 
 <script>
 (function(){
   var ua = navigator.userAgent || "";
   var android = /Android/i.test(ua);
   var dentroDeApp = /WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|Telegram|; wv\)/i.test(ua);
+  var quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var URL_JUEGO = "https://play.google.com/store/apps/details?id=com.diegozgamer.time";
 
-  // Abrir un enlace obligatoriamente en Chrome (Android). Si no hay Chrome, abre normal.
+  // ---------- intro ----------
+  var intro = document.getElementById("introNegro");
+  var visto = false; try { visto = sessionStorage.getItem("btg_intro") === "1"; } catch(e) {}
+  function quitarIntro(){ intro.classList.add("fuera"); try { sessionStorage.setItem("btg_intro","1"); } catch(e) {} setTimeout(function(){ intro.style.display = "none"; }, 950); }
+  if (visto || quieto) { intro.style.display = "none"; }
+  else {
+    intro.addEventListener("click", quitarIntro);
+    var frases = ["¿Hay alguien ahí?", "…<span>sácame de aquí</span>"];
+    var el = document.getElementById("introTexto"), f = 0;
+    function escribir(){
+      if (f >= frases.length) { setTimeout(quitarIntro, 650); return; }
+      var txt = frases[f], plano = txt.replace(/<[^>]+>/g,""), i = 0;
+      (function letra(){
+        i++;
+        var parcial = plano.slice(0, i);
+        el.innerHTML = (txt.indexOf("<span>") >= 0 ? "…<span>" + parcial.slice(1) + "</span>" : parcial) + '<span class="cursor"></span>';
+        if (i < plano.length) setTimeout(letra, 55 + Math.random()*45);
+        else { f++; setTimeout(escribir, 650); }
+      })();
+    }
+    setTimeout(escribir, 300);
+  }
+
+  // ---------- abrir en Chrome (pasos 1 y 2) ----------
   function enChrome(url){
     var sinEsquema = url.replace(/^https?:\/\//, "");
     return "intent://" + sinEsquema + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(url) + ";end";
   }
-
   if (dentroDeApp) {
     document.getElementById("avisoApp").classList.add("ver");
-    var b = document.getElementById("abrirEnChrome");
-    b.href = android ? enChrome(location.href) : location.href;
+    document.getElementById("abrirEnChrome").href = android ? enChrome(location.href) : location.href;
   }
 
-  // Progreso guardado en el celular
-  var CLAVE = "btg_pasos";
-  var hechos = {};
+  // ---------- progreso ----------
+  var CLAVE = "btg_pasos", hechos = {};
   try { hechos = JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch(e) {}
   function guardar(){ try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch(e) {} }
-  function pintar(){
-    ["1","2","3"].forEach(function(n){
-      var p = document.getElementById("p" + n);
-      if (hechos[n]) p.classList.add("hecho"); else p.classList.remove("hecho");
-    });
-    relojPaso2();
-  }
-  function marcar(n){
-    if (!hechos[n]) { hechos[n] = Date.now(); guardar(); }
-    pintar();
-  }
+  function pintar(){ ["1","2","3"].forEach(function(n){ document.getElementById("p"+n).classList.toggle("hecho", !!hechos[n]); }); }
+  function marcar(n){ if (!hechos[n]) { hechos[n] = Date.now(); guardar(); } pintar(); }
 
-  // Botones grandes
   document.querySelectorAll("a.boton[data-url]").forEach(function(a){
     var url = a.getAttribute("data-url");
-    // Dentro de WhatsApp/otra app o desde Chrome: forzar Chrome para que no lo capture el Play Store
     if (android) a.href = enChrome(url);
     a.addEventListener("click", function(){ marcar(a.getAttribute("data-paso")); });
+  });
+
+  // ---------- paso 3: solo pestaña nueva ----------
+  var btn = document.getElementById("btnDescargar"), modal = document.getElementById("modal3"), copia = document.getElementById("m3copia");
+  function copiarTexto(t, ok, mal){
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, mal); else mal();
+  }
+  btn.addEventListener("click", function(e){
+    // En el celular el toque normal NO abre: así el Play Store no lo captura.
+    if (!android && !/iPhone|iPad/i.test(ua)) return; // en PC se abre en pestaña nueva directamente
+    e.preventDefault();
+    copia.className = "copiado no";
+    copia.innerHTML = "📋 <b>Plan B:</b> copia este enlace y pégalo en una pestaña nueva de Chrome:<input readonly value='" + URL_JUEGO + "' onclick='this.select()'>";
+    copiarTexto(URL_JUEGO, function(){
+      copia.className = "copiado";
+      copia.innerHTML = "📋 <b>Plan B:</b> ya copiamos el enlace. También puedes abrir una pestaña nueva en Chrome (cuadrito con número → <b>+</b>), mantener el dedo en la barra de arriba y elegir <b>Pegar</b>.";
+    }, function(){
+      copia.className = "copiado no";
+      copia.innerHTML = "📋 <b>Plan B:</b> copia este enlace y pégalo en una pestaña nueva de Chrome:<input readonly value='" + URL_JUEGO + "' onclick='this.select()'>";
+    });
+    modal.hidden = false;
+    if (navigator.vibrate) try { navigator.vibrate([40,60,40]); } catch(x) {}
+  });
+  btn.addEventListener("contextmenu", function(){ setTimeout(function(){ marcar("3"); }, 1500); });
+  modal.addEventListener("click", function(e){
+    if (e.target === modal || e.target.hasAttribute("data-cerrar")) {
+      e.preventDefault(); modal.hidden = true;
+      btn.scrollIntoView({behavior: quieto ? "auto" : "smooth", block: "center"});
+      btn.classList.remove("sacude"); void btn.offsetWidth; btn.classList.add("sacude");
+    }
   });
 
   document.querySelectorAll("[data-marcar]").forEach(function(b){
@@ -316,34 +577,112 @@ details div p{margin:6px 0}
     });
   });
 
-  // Copiar enlace
   document.querySelectorAll("[data-copiar]").forEach(function(b){
     var texto = b.textContent;
     b.addEventListener("click", function(){
       var url = b.getAttribute("data-copiar");
-      function ok(){ b.classList.add("ok"); b.textContent = "✔ Copiado. Ahora abre Chrome y pégalo arriba, en la barra de direcciones"; setTimeout(function(){ b.classList.remove("ok"); b.textContent = texto; }, 6000); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(ok, function(){ prompt("Copia este enlace:", url); });
-      } else { prompt("Copia este enlace:", url); }
+      copiarTexto(url, function(){
+        b.classList.add("ok"); b.textContent = "✔ Copiado. Abre una pestaña nueva en Chrome y pégalo arriba, en la barra de direcciones";
+        setTimeout(function(){ b.classList.remove("ok"); b.textContent = texto; }, 6000);
+      }, function(){ prompt("Copia este enlace:", url); });
     });
   });
+  pintar();
 
-  // Cuenta atrás de 5 minutos tras el paso 1
-  var temporizador = null;
-  function relojPaso2(){
-    var el = document.getElementById("reloj");
-    clearInterval(temporizador);
-    if (!hechos["1"] || hechos["2"]) { el.textContent = ""; return; }
-    function tic(){
-      var resta = 5*60*1000 - (Date.now() - hechos["1"]);
-      if (resta <= 0) { el.textContent = "Ya puedes seguir ➜"; clearInterval(temporizador); return; }
-      var m = Math.floor(resta/60000), s = Math.floor((resta%60000)/1000);
-      el.textContent = "Puedes seguir en " + m + ":" + (s<10?"0":"") + s;
-    }
-    tic(); temporizador = setInterval(tic, 1000);
+  // ---------- aparecer al hacer scroll ----------
+  var marcados = document.querySelectorAll("[data-ver], .rayas");
+  if ("IntersectionObserver" in window && !quieto) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("visto"); io.unobserve(en.target); } }); }, {threshold:.15});
+    marcados.forEach(function(m){ io.observe(m); });
+  } else marcados.forEach(function(m){ m.classList.add("visto"); });
+
+  if (quieto) return;
+
+  // ---------- gotas en el vidrio ----------
+  var gotas = document.getElementById("gotas");
+  for (var g = 0; g < 9; g++) {
+    var i = document.createElement("i");
+    i.style.left = (Math.random()*100) + "%";
+    i.style.animationDuration = (4 + Math.random()*6) + "s";
+    i.style.animationDelay = (-Math.random()*8) + "s";
+    i.style.opacity = .3 + Math.random()*.5;
+    gotas.appendChild(i);
   }
 
-  pintar();
+  // ---------- goteo de sangre ----------
+  var goteo = document.getElementById("goteo");
+  [6,17,31,44,58,69,83,94].forEach(function(x){
+    var d = document.createElement("i");
+    var w = 5 + Math.random()*6;
+    d.style.cssText = "left:" + x + "%;--w:" + w + "px;--h:" + (10 + Math.random()*22) + "px;--t:" + (3.5 + Math.random()*4) + "s;--d:" + (-Math.random()*5) + "s";
+    goteo.appendChild(d);
+  });
+
+  // ---------- grietas al tocar el vidrio ----------
+  var portada = document.getElementById("portada"), grietas = document.getElementById("grietas"), toques = 0;
+  var SVGNS = "http://www.w3.org/2000/svg";
+  portada.addEventListener("click", function(e){
+    var r = portada.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    grietas.setAttribute("viewBox", "0 0 " + r.width + " " + r.height);
+    var rayos = 7 + Math.floor(Math.random()*4);
+    for (var k = 0; k < rayos; k++) {
+      var ang = (k / rayos) * Math.PI * 2 + Math.random()*.5, largo = 40 + Math.random()*110, px = x, py = y, d = "M" + x + " " + y;
+      for (var s = 1; s <= 4; s++) { ang += (Math.random()-.5)*.6; px += Math.cos(ang)*largo/4; py += Math.sin(ang)*largo/4; d += " L" + px.toFixed(1) + " " + py.toFixed(1); }
+      var p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", d); p.setAttribute("pathLength", "1"); grietas.appendChild(p);
+    }
+    for (var c = 0; c < 2; c++) {
+      var rad = 12 + c*18, dd = "";
+      for (var a = 0; a <= 8; a++) { var aa = a/8*Math.PI*2, rr = rad + (Math.random()-.5)*8; dd += (a ? " L" : "M") + (x + Math.cos(aa)*rr).toFixed(1) + " " + (y + Math.sin(aa)*rr).toFixed(1); }
+      var q = document.createElementNS(SVGNS, "path"); q.setAttribute("d", dd); q.setAttribute("pathLength", "1"); grietas.appendChild(q);
+    }
+    if (navigator.vibrate) try { navigator.vibrate(35); } catch(x) {}
+    toques++;
+    var t = document.getElementById("tocaVidrio");
+    t.textContent = toques === 1 ? "otra vez…" : toques === 2 ? "no lo rompas" : toques === 3 ? "él te va a oír" : "";
+    if (toques >= 3) { susurro("¿quién anda ahí?"); }
+    if (toques >= 5) { setTimeout(function(){ grietas.innerHTML = ""; }, 400); toques = 0; }
+  });
+
+  // ---------- ojos que siguen el dedo ----------
+  var ojos = document.querySelectorAll(".ojos .o");
+  function mirar(cx, cy){
+    ojos.forEach(function(o){
+      var r = o.getBoundingClientRect(), dx = cx - (r.left + r.width/2), dy = cy - (r.top + r.height/2), m = Math.hypot(dx, dy) || 1;
+      o.style.setProperty("--px", (dx/m*2.2).toFixed(2) + "px"); o.style.setProperty("--py", (dy/m*1.2).toFixed(2) + "px");
+    });
+  }
+  window.addEventListener("pointermove", function(e){ mirar(e.clientX, e.clientY); }, {passive:true});
+  window.addEventListener("pointerdown", function(e){ mirar(e.clientX, e.clientY); }, {passive:true});
+
+  // ---------- susurros ----------
+  var frasesS = ["no hagas ruido","él está arriba","¿me ves?","sácame de aquí","no abras la puerta","te está mirando","¿dónde está Tomás?","shhh…","no mires atrás","la casa escucha"];
+  function susurro(txt){
+    var s = document.createElement("div");
+    s.className = "susurro";
+    s.textContent = txt || frasesS[Math.floor(Math.random()*frasesS.length)];
+    s.style.left = (4 + Math.random()*55) + "vw";
+    s.style.top = (12 + Math.random()*75) + "vh";
+    s.style.transform = "rotate(" + ((Math.random()-.5)*10).toFixed(1) + "deg)";
+    s.style.fontSize = (17 + Math.random()*12) + "px";
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 5200);
+  }
+  (function cicloS(){ setTimeout(function(){ if (!document.hidden && modal.hidden) susurro(); cicloS(); }, 7000 + Math.random()*7000); })();
+
+  // ---------- apagones ----------
+  var apagon = document.getElementById("apagon");
+  (function cicloA(){ setTimeout(function(){
+    if (!document.hidden && modal.hidden) { apagon.classList.remove("on"); void apagon.offsetWidth; apagon.classList.add("on"); }
+    cicloA();
+  }, 22000 + Math.random()*25000); })();
+
+  // ---------- la sombra cruza ----------
+  var sombra = document.getElementById("sombra");
+  sombra.addEventListener("animationend", function(e){ if (e.animationName === "cruza") sombra.classList.remove("pasa"); });
+  (function cicloSombra(primera){ setTimeout(function(){
+    if (!document.hidden && modal.hidden) { sombra.classList.remove("pasa"); void sombra.offsetWidth; sombra.classList.add("pasa"); }
+    cicloSombra(false);
+  }, primera ? 9000 : 30000 + Math.random()*25000); })(true);
 })();
 </script>
 </body>
